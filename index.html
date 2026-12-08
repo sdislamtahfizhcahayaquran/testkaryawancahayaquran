@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tes Rekrutmen · Salam Cahaya Qur’an Depok</title>
+<style>
+:root{color-scheme:light;--ink:#17382e;--paper:#faf8f2;--line:#d9e0d6;--accent:#15523c;--muted:#4b665a}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}header{border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:18px}header strong{font-size:1rem}.wrap{width:min(1080px,calc(100% - 36px));margin:auto}main{padding-block:clamp(40px,8vw,100px)}h1{font:500 clamp(2.65rem,6vw,5rem)/1 Georgia,serif;letter-spacing:-.045em;margin:0 0 24px}p{color:var(--muted)}a{color:var(--accent);text-underline-offset:4px}.grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,6vw,72px)}ol{padding:24px 30px 24px 54px;background:#eef1e8;border-radius:14px;margin:0}li{padding:14px 8px}li+li{border-top:1px solid var(--line)}button{border:0;border-radius:8px;background:var(--accent);color:white;padding:12px 18px;font:inherit;font-weight:650;cursor:pointer}button:disabled{opacity:.55;cursor:wait}input{font:inherit;color:inherit;padding:10px;border:1px solid #80998a;border-radius:7px;background:#fff;width:100%}label{display:block;margin:14px 0}label input{display:block;margin-top:4px}form{max-width:400px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.scroll{overflow:auto;margin-top:22px}table{border-collapse:collapse;width:100%;text-align:left;background:#fff}th,td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eef1e8}fieldset{border:1px solid var(--line);padding:12px 18px;margin-bottom:20px}fieldset label{display:flex;align-items:center;gap:10px}fieldset input{width:auto;margin:0}.status{min-height:1.6em}@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{width:calc(100% - 32px)}}
+</style>
+<header><div class="wrap"><strong>Salam Cahaya Qur'an Depok</strong><a id="navigation" href="#hrd">Masuk HRD</a></div></header>
+<main class="wrap" id="main"></main>
+<script type="module">
+const main = document.querySelector('#main');
+const navigation = document.querySelector('#navigation');
+const project = 'https://paycxotvtkzvuglohurz.supabase.co';
+const publicKey = 'sb_publishable_mmssq0fXy2NpgjCpN6IwUQ_atxpR0Zo';
+const names = { aptitude: 'Aptitude', working_style: 'Working Style', disc: 'DISC' };
+const demoQuestions = [
+  ['Aptitude', 'Berapa hasil 12 + 8?', ['18', '20', '22']],
+  ['Working Style', 'Bagaimana Anda biasanya memulai tugas baru?', ['Membuat rencana', 'Langsung mencoba', 'Berdiskusi dengan tim']],
+  ['DISC', 'Apa yang paling menggambarkan cara Anda berdiskusi?', ['Langsung ke inti', 'Mendengarkan dahulu', 'Mengajak semua berbicara']]
+];
+let accessToken;
+let results = [];
+
+async function api(path, options = {}) {
+  const response = await fetch(project + path, {
+    ...options,
+    headers: { apikey: publicKey, ...(accessToken ? { Authorization: 'Bearer ' + accessToken } : {}), ...options.headers }
+  });
+  if (!response.ok) throw new Error('Permintaan gagal (' + response.status + ').');
+  return response.json();
+}
+
+function home() {
+  main.innerHTML = '<div class="grid"><section><h1>Tes Rekrutmen</h1><p>Baca petunjuk sebelum memulai tes.</p><button id="instructions">Lihat petunjuk</button></section><ol><li>Aptitude</li><li>Working Style</li><li>DISC</li></ol></div>';
+  document.querySelector('#instructions').onclick = showDemo;
+}
+
+function showDemo() {
+  main.innerHTML = '<h1>Petunjuk Tes</h1><p>Ini simulasi dengan soal contoh. Jawaban simulasi tidak dikirim ke HRD.</p><button id="start">Coba simulasi</button>';
+  document.querySelector('#start').onclick = () => showQuestion(0);
+}
+
+function showQuestion(index) {
+  const [section, question, choices] = demoQuestions[index];
+  main.innerHTML = '<p>Simulasi · ' + (index + 1) + ' dari ' + demoQuestions.length + '</p><h1>' + section + '</h1><form><fieldset><legend>' + question + '</legend>' +
+    choices.map((choice, i) => '<label><input required type="radio" name="answer" value="' + i + '">' + choice + '</label>').join('') +
+    '</fieldset><button>' + (index === demoQuestions.length - 1 ? 'Selesaikan simulasi' : 'Lanjut') + '</button></form>';
+  main.querySelector('form').onsubmit = event => {
+    event.preventDefault();
+    if (index + 1 < demoQuestions.length) showQuestion(index + 1);
+    else main.innerHTML = '<h1>Simulasi selesai</h1><button id="home">Kembali ke awal</button>', document.querySelector('#home').onclick = home;
+  };
+}
+
+function signIn() {
+  main.innerHTML = '<h1>Masuk HRD</h1><form><label>Email<input required type="email" name="email" autocomplete="username"></label><label>Kata sandi<input required type="password" name="password" autocomplete="current-password"></label><button>Masuk</button><p class="status" role="status"></p></form>';
+  const form = main.querySelector('form');
+  form.onsubmit = async event => {
+    event.preventDefault();
+    const status = form.querySelector('.status');
+    const button = form.querySelector('button');
+    button.disabled = true;
+    status.textContent = 'Memeriksa akun…';
+    try {
+      const account = await api('/auth/v1/token?grant_type=password', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      });
+      accessToken = account.access_token;
+      const membership = await api('/rest/v1/recruitment_hrd?select=user_id&limit=1');
+      if (!membership.length) throw new Error('Akun ini belum terdaftar sebagai HRD.');
+      dashboard();
+    } catch (error) {
+      accessToken = undefined;
+      status.textContent = error.message + ' Periksa akun dan konfigurasi Supabase.';
+    } finally {
+      button.disabled = false;
+    }
+  };
+}
+
+function exportValue(value) {
+  const string = String(value ?? '');
+  const safe = /^[\s\uFEFF]*[=+@-]/u.test(string) ? "'" + string : string;
+  return '"' + safe.replaceAll('"', '""') + '"';
+}
+
+const columns = ['Pelamar', 'Tes', 'Nilai', 'Detail', 'Waktu kirim'];
+function cells(row) {
+  return [row.candidate_name, names[row.assessment] ?? row.assessment, row.score,
+    Object.keys(row.result_details ?? {}).length ? JSON.stringify(row.result_details) : '', row.submitted_at];
+}
+
+function download() {
+  const csv = [columns, ...results.map(cells)].map(row => row.map(exportValue).join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob(['\uFEFF', csv], {type:'text/csv;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'hasil-tes-rekrutmen.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function dashboard() {
+  main.innerHTML = '<h1>Hasil Tes Rekrutmen</h1><div class="toolbar"><button id="refresh">Muat ulang</button><button id="download" disabled>Unduh rekap CSV</button><button id="logout">Keluar</button></div><p class="status" role="status"></p><div class="scroll"><table><thead><tr>' + columns.map(column => '<th scope="col">' + column + '</th>').join('') + '</tr></thead><tbody></tbody></table></div>';
+  const refresh = document.querySelector('#refresh');
+  const downloadButton = document.querySelector('#download');
+  const status = main.querySelector('.status');
+  const body = main.querySelector('tbody');
+  downloadButton.onclick = download;
+  document.querySelector('#logout').onclick = () => { accessToken = undefined; results = []; signIn(); };
+  refresh.onclick = async () => {
+    refresh.disabled = true;
+    downloadButton.disabled = true;
+    status.textContent = 'Memuat hasil…';
+    try {
+      const items = [];
+      for (let offset = 0; ; offset += 100) {
+        const page = await api('/rest/v1/recruitment_results?select=candidate_name,assessment,score,result_details,submitted_at&order=submitted_at.desc,id.desc&limit=100&offset=' + offset);
+        if (!body.isConnected) return;
+        items.push(...page);
+        if (page.length < 100) break;
+      }
+      results = items;
+      body.replaceChildren();
+      for (const row of results) {
+        const element = body.insertRow();
+        for (const value of cells(row)) element.insertCell().textContent = value ?? '—';
+      }
+      status.textContent = results.length ? results.length + ' hasil tes.' : 'Belum ada hasil tes.';
+      downloadButton.disabled = !results.length;
+    } catch (error) {
+      status.textContent = 'Hasil belum dapat dimuat. ' + error.message;
+    } finally {
+      refresh.disabled = false;
+    }
+  };
+  refresh.click();
+}
+
+function route() {
+  const isHrd = location.hash === '#hrd';
+  navigation.href = isHrd ? '#pelamar' : '#hrd';
+  navigation.textContent = isHrd ? 'Halaman pelamar' : 'Masuk HRD';
+  if (!isHrd) { home(); return; }
+  if (accessToken) dashboard();
+  else signIn();
+}
+addEventListener('hashchange', route);
+route();
+</script>
+</html>
