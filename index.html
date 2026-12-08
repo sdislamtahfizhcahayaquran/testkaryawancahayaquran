@@ -87,6 +87,7 @@ const demoQuestions = [
   ['Working Style', 'Bagaimana Anda biasanya memulai tugas baru?', ['Membuat rencana', 'Langsung mencoba', 'Berdiskusi dengan tim']],
   ['DISC', 'Apa yang paling menggambarkan cara Anda berdiskusi?', ['Langsung ke inti', 'Mendengarkan dahulu', 'Mengajak semua berbicara']]
 ];
+let candidateName = '';
 let accessToken;
 let results = [];
 
@@ -105,8 +106,22 @@ function home() {
 }
 
 function showDemo() {
-  main.innerHTML = '<section class="panel"><h1>Petunjuk Tes</h1><p>Ini simulasi dengan soal contoh. Jawaban simulasi tidak dikirim ke HRD.</p><button id="start">Coba simulasi</button></section>';
-  document.querySelector('#start').onclick = () => showQuestion(0);
+  main.innerHTML = '<section class="panel"><h1>Petunjuk Tes</h1><p>Ini simulasi dengan soal contoh. Nama dan jawaban simulasi tidak dikirim ke HRD.</p><form id="candidate-form"><label>Nama lengkap pelamar<input required maxlength="160" name="candidate_name" autocomplete="name"></label><button>Mulai simulasi</button></form></section>';
+  const form = document.querySelector('#candidate-form');
+  const nameInput = form.elements.candidate_name;
+  nameInput.value = candidateName;
+  nameInput.addEventListener('input', () => nameInput.setCustomValidity(''));
+  form.onsubmit = event => {
+    event.preventDefault();
+    const name = nameInput.value.trim();
+    if (!name) {
+      nameInput.setCustomValidity('Isi nama lengkap pelamar.');
+      nameInput.reportValidity();
+      return;
+    }
+    candidateName = name;
+    showQuestion(0);
+  };
 }
 
 function showQuestion(index) {
@@ -114,6 +129,9 @@ function showQuestion(index) {
   main.innerHTML = '<section class="panel"><p class="progress">Simulasi · ' + (index + 1) + ' dari ' + demoQuestions.length + '</p><h1>' + section + '</h1><form><fieldset><legend>' + question + '</legend>' +
     choices.map((choice, i) => '<label><input required type="radio" name="answer" value="' + i + '">' + choice + '</label>').join('') +
     '</fieldset><button>' + (index === demoQuestions.length - 1 ? 'Selesaikan simulasi' : 'Lanjut') + '</button></form></section>';
+  const nameLine = document.createElement('p');
+  nameLine.textContent = candidateName;
+  main.querySelector('h1').after(nameLine);
   main.querySelector('form').onsubmit = event => {
     event.preventDefault();
     if (index + 1 < demoQuestions.length) showQuestion(index + 1);
