@@ -28,19 +28,6 @@ main { padding-block: clamp(34px, 6vw, 78px); }
 h1, h2, p { margin: 0; }
 h1 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 690; line-height: 1.05; letter-spacing: -.055em; text-wrap: balance; }
 p { color: var(--muted); }
-.grid { display: grid; grid-template-columns: 1.15fr 1fr; align-items: stretch; gap: 22px; }
-.intro { position: relative; isolation: isolate; overflow: hidden; display: grid; justify-items: start; align-content: center; min-height: 390px; padding: clamp(30px, 5vw, 64px); border-radius: 22px; background: var(--green); color: #fff; }
-.intro::after { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 100% 0%, #3e7662 0%, transparent 62%); }
-.intro h1 { font-size: clamp(2.85rem, 6vw, 5.4rem); letter-spacing: -.065em; }
-.intro p { color: #e0eee6; max-width: 30ch; margin: 18px 0 32px; }
-.stages { padding: clamp(22px, 3vw, 36px); border: 1px solid var(--line); border-radius: 22px; background: white; }
-.stages h2 { font-size: 1.22rem; letter-spacing: -.025em; margin-bottom: 10px; }
-.stages ol { list-style: none; counter-reset: stage; padding: 0; margin: 0; }
-.stages li { counter-increment: stage; display: grid; grid-template-columns: 38px 1fr; gap: 14px; align-items: center; padding-block: 17px; }
-.stages li + li { border-top: 1px solid var(--line); }
-.stages li::before { content: counter(stage, decimal-leading-zero); display: grid; place-items: center; height: 38px; border-radius: 10px; background: #eaf2eb; color: var(--green); font-size: .78rem; font-weight: 700; }
-.stages strong { display: block; font-weight: 660; }
-.stages small { display: block; color: var(--muted); margin-top: 2px; font-size: .85rem; }
 button { min-height: 44px; border: 0; border-radius: 9px; background: var(--green); color: white; padding: 10px 17px; cursor: pointer; font: inherit; font-weight: 650; }
 button:hover:not(:disabled) { background: #205846; }
 button:disabled { opacity: .52; cursor: default; }
@@ -51,8 +38,6 @@ button:disabled { opacity: .52; cursor: default; }
 input, select { font: inherit; color: inherit; padding: 11px; border: 1px solid #91a69b; border-radius: 9px; background: #fff; width: 100%; }
 label { display: block; margin: 15px 0; font-size: .93rem; font-weight: 600; }
 label input, label select { display: block; margin-top: 5px; }
-.toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 22px 0 12px; }
-.toolbar button:not(#download) { border: 1px solid var(--line); background: white; color: var(--green); }
 .scroll { overflow: auto; margin-top: 14px; border: 1px solid var(--line); border-radius: 14px; }
 table { border-collapse: collapse; width: 100%; text-align: left; background: #fff; }
 th, td { padding: 13px 16px; vertical-align: top; }
@@ -63,8 +48,6 @@ th { background: #eaf1ec; color: var(--green); white-space: nowrap; }
   .wrap { width: calc(100% - 32px); }
   header .wrap { min-height: 68px; }
   .brand img { width: 34px; height: 34px; }
-  .grid { grid-template-columns: 1fr; gap: 14px; }
-  .intro { min-height: 275px; }
 }
 /* Islamic geometric relief and responsive portal theme */
 :root {
@@ -83,87 +66,12 @@ header { background: #0a201b; }
 header a { background: #122d25; color: var(--ink); }
 .brand img { background: transparent; border-radius: 0; padding: 0; }
 main { padding-block: clamp(24px, 5vw, 58px); }
-.grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-.intro {
-  display: grid;
-  grid-template-columns: 1fr minmax(250px, .85fr);
-  align-items: center;
-  gap: 20px;
-  min-height: 422px;
-  padding: clamp(28px, 6vw, 72px);
-  border: 1px solid #35584b;
-  border-radius: 28px;
-  background: radial-gradient(ellipse at 78% 48%, #1e6050 0%, #102c27 47%, #0a201c 79%);
-  color: var(--ink);
-}
-.intro::after { content: none; }
-.intro h1 { max-width: 11ch; font-size: clamp(3rem, 7.5vw, 6.3rem); font-weight: 740; text-wrap: initial; }
-.intro p { margin: 20px 0 28px; }
-.stages { background: transparent; border: 0; padding: 0; }
-.stages h2 { margin-bottom: 12px; }
-.stages ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.stages li, .stages li + li { border: 1px solid var(--line); border-radius: 15px; padding: 16px; background: #112a24; }
-.stages li::before { background: #1e4236; color: #a4f7d1; }
-.panel, table, .toolbar button:not(#download) { background: #102822; }
+.panel, table { background: #102822; }
 .panel input, .panel select { background: #0a1e19; border-color: #527568; color-scheme: dark; }
 button { background: #a4f7d1; color: #092c21; }
 button:hover:not(:disabled) { background: #ccfae4; }
-.toolbar button:not(#download) { color: var(--ink); }
 th { background: #1a3930; }
 :focus-visible { outline-color: #a4f7d1; }
-@media (max-width: 760px) {
-  .intro { grid-template-columns: 1fr; }
-  .stages ol { grid-template-columns: 1fr; }
-}
-
-/* Full-width image leads the page, followed by the three assessment stages. */
-header { background: #0c221b; }
-header .wrap { min-height: 74px; }
-#main:has(.intro) { width: 100%; padding-top: 0; }
-.grid { gap: clamp(30px, 5vw, 66px); }
-.intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1120px);
-  justify-content: center;
-  align-items: end;
-  min-height: clamp(430px, 72vh, 740px);
-  padding: clamp(42px, 7vw, 100px) 24px;
-  border: 0;
-  border-radius: 0;
-  background:
-    linear-gradient(90deg, #061913ee 0%, #061913bb 34%, #06191308 80%),
-    linear-gradient(0deg, #0619138c, transparent 42%),
-    #16382a;
-}
-.hero-copy { width: min(100%, 600px); }
-.intro h1 { max-width: none; font-size: clamp(3rem, 7.8vw, 6.5rem); font-weight: 700; line-height: .99; letter-spacing: -.065em; }
-.intro p { max-width: 40ch; color: #edf6ee; }
-
-.stages { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
-.stages h2 { font-size: clamp(1.25rem, 2.4vw, 1.8rem); margin-bottom: 18px; }
-.stages li, .stages li + li { background: #102b22; }
-@media (max-width: 660px) {
-  .intro { grid-template-columns: 1fr; min-height: 520px; padding: 44px 20px 54px; background-position: 72% center; background-image: linear-gradient(0deg, #061913fa 2%, #061913b5 38%, #06191300 84%); }
-  .stages { width: calc(100% - 32px); }
-
-}
-
-.brand strong { font-size: clamp(.85rem, 1.6vw, 1.08rem); font-weight: 640; letter-spacing: -.012em; }
-.intro { isolation: isolate; min-height: clamp(360px, 65vh, 660px); }
-.intro .campus-photo { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 65% center; }
-.intro .campus-photo[hidden] { display: none; }
-.intro::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #071914e8 5%, #071914a6 45%, #07191412 85%); }
-.intro h1 { font-size: clamp(2.7rem, 6.5vw, 5.25rem); line-height: 1.04; letter-spacing: -.055em; font-weight: 720; }
-.intro p { font-size: clamp(.98rem, 1.65vw, 1.18rem); line-height: 1.6; max-width: 43ch; }
-.stages h2 { font-weight: 680; letter-spacing: -.03em; }
-.stages strong { font-size: 1.04rem; }
-.stages small { font-size: .88rem; line-height: 1.45; }
-.availability { margin-top: 16px; font-size: .92rem; }
-@media (max-width: 660px) {
-  .intro { align-content: end; min-height: 435px; padding-bottom: 36px; background: #071914; }
-  .intro::after { background: linear-gradient(0deg, #071914 42%, #07191400 72%); }
-  .intro .campus-photo { inset: 0 0 auto auto; width: 145%; height: auto; }
-}
 body:has(.hrd-dashboard) { background: #f2f5f1; }
 .hrd-dashboard {
   color-scheme: light;
@@ -222,13 +130,99 @@ body:has(.hrd-dashboard) { background: #f2f5f1; }
 .hrd-results td:nth-child(4) { min-width: 180px; max-width: 340px; overflow-wrap: anywhere; }
 .hrd-results td:last-child { white-space: nowrap; }
 .hrd-results tbody tr:nth-child(even) { background: #f7faf8; }
+body:has(.portal-home) {
+  background: radial-gradient(ellipse at 82% 14%, #143d40 0, transparent 38%), #0d1927;
+}
+body:has(.portal-home) header { background: #111f2e; border-color: #293d49; }
+.portal-nav { display: flex; gap: 18px; align-items: center; }
+.portal-nav[hidden] { display: none; }
+.portal-nav a { color: #c4d8e0; padding: 8px 0; border: 0; background: none; }
+.portal-nav a:hover, .portal-nav a[aria-current="location"] { color: #a4f7d1; }
+.portal-home { color: #edf6f8; --muted: #bed0d8; }
+.portal-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  padding-block: clamp(16px, 4vw, 44px);
+}
+.portal-hero h1 { max-width: 13ch; font-size: clamp(2.45rem, 5.6vw, 4.7rem); line-height: 1; text-wrap: initial; }
+.portal-hero h1 span { color: #a4f7d1; }
+.portal-lead { max-width: 44ch; margin: 16px 0 24px; font-size: clamp(1rem, 1.5vw, 1.125rem); }
+.portal-status {
+  max-width: 490px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 16px 18px;
+  border: 1px solid #39545c;
+  border-left: 3px solid #86d8b5;
+  border-radius: 10px;
+  background: #182b3c;
+}
+.portal-status strong { display: block; }
+.portal-status p { margin-top: 3px; font-size: .88rem; }
+.portal-status a { color: #a4f7d1; font-size: .875rem; font-weight: 700; text-underline-offset: 3px; }
+.portal-campus { margin: 0; border: 1px solid #3b585f; border-radius: 18px; overflow: hidden; background: #142b34; }
+.portal-campus img { display: block; width: 100%; aspect-ratio: 1.72; object-fit: cover; object-position: right center; }
+.portal-campus img[hidden] { display: none; }
+.portal-campus figcaption { padding: 10px 16px; font-size: .84rem; color: #c1d7dc; border-top: 1px solid #304852; }
+.portal-modules, .portal-guide { margin-top: clamp(26px, 5vw, 52px); scroll-margin-top: 20px; }
+.portal-home h2 { font-size: clamp(1.25rem, 2.3vw, 1.75rem); letter-spacing: -.025em; }
+.portal-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+.portal-module { padding: 18px 19px; border: 1px solid #365469; border-radius: 12px; background: #172c41; --module-accent: #a8d9fa; }
+.portal-module:nth-child(2) { background: #143435; border-color: #345955; --module-accent: #9be8c7; }
+.portal-module:nth-child(3) { background: #242c45; border-color: #454e6c; --module-accent: #c9cffb; }
+.portal-module h3 { margin: 0; font-size: 1.02rem; }
+.portal-module small { color: var(--module-accent); font-size: .82rem; font-weight: 650; }
+.portal-module p { margin-top: 9px; font-size: .88rem; }
+.portal-guide { border-top: 1px solid #2d4250; padding-top: 20px; }
+.portal-guide summary { cursor: pointer; font-weight: 670; width: fit-content; }
+.portal-guide ol { padding-inline-start: 20px; margin-bottom: 0; color: var(--muted); }
+@media (max-width: 820px) {
+  .portal-hero { grid-template-columns: minmax(0, 1fr); }
+  .portal-hero h1 { max-width: none; }
+  .portal-campus { max-width: 580px; }
+}
+@media (max-width: 580px) {
+  body:has(.portal-home) header .wrap { flex-wrap: wrap; gap: 5px 10px; padding-block: 9px; }
+  body:has(.portal-home) .brand { flex: 1; min-width: 0; gap: 8px; }
+  body:has(.portal-home) .brand img { flex: none; }
+  body:has(.portal-home) .brand strong { font-size: .88rem; }
+  body:has(.portal-home) #navigation { padding-inline: 10px; font-size: .8rem; }
+  .portal-nav { order: 1; flex-basis: 100%; gap: 17px; }
+  .portal-cards { grid-template-columns: minmax(0, 1fr); }
+  .portal-status { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
-<header><div class="wrap"><div class="brand"><img src="yayasan.png" alt="Logo yayasan" onerror="if (!this.dataset.fallback) { this.dataset.fallback = 1; this.src = 'yayasan.jpg'; } else { this.hidden = true; }"><strong>Salam Cahaya Qur'an Depok</strong></div><a id="navigation" href="#hrd">Masuk HRD</a></div></header>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <img src="yayasan.png" alt="Logo yayasan" onerror="if (!this.dataset.fallback) { this.dataset.fallback = 1; this.src = 'yayasan.jpg'; } else { this.hidden = true; }">
+      <strong>Salam Cahaya Qur'an Depok</strong>
+    </div>
+    <nav class="portal-nav" aria-label="Navigasi pelamar">
+      <a href="#beranda">Beranda</a>
+      <a href="#modul-tes">Modul tes</a>
+      <a href="#panduan">Panduan</a>
+    </nav>
+    <a id="navigation" href="#hrd">Masuk HRD</a>
+  </div>
+</header>
 <main class="wrap" id="main"></main>
 <script src="./vendor/sheetjs-0.20.3/xlsx.mini.min.js"></script>
 <script type="module">
 const main = document.querySelector('#main');
 const navigation = document.querySelector('#navigation');
+const portalNav = document.querySelector('.portal-nav');
 const project = 'https://paycxotvtkzvuglohurz.supabase.co';
 const publicKey = 'sb_publishable_mmssq0fXy2NpgjCpN6IwUQ_atxpR0Zo';
 const hrdId = 'hrdcq';
@@ -255,23 +249,49 @@ async function api(path, options = {}) {
 
 function home() {
   main.innerHTML = `
-    <div class="grid">
-      <section class="intro">
-        <img class="campus-photo" src="gedung-sekolah.png" alt="" onerror="this.hidden=true">
-        <div class="hero-copy">
-          <h1>Tes Rekrutmen</h1>
-          <p>Mulai proses seleksi untuk bergabung dengan tim Salam Cahaya Qur’an Depok.</p>
+    <div class="portal-home" id="beranda">
+      <section class="portal-hero" aria-labelledby="portal-title">
+        <div>
+          <h1 id="portal-title">Tes Rekrutmen <span>Cahaya Qur’an</span></h1>
+          <p class="portal-lead">Portal seleksi calon pegawai Salam Cahaya Qur’an Depok. Kenali modul tes dan persiapkan diri sebelum jadwal dari HRD.</p>
+          <div class="portal-status">
+            <div>
+              <strong>Tes resmi belum dibuka</strong>
+              <p>Kode akses akan diberikan oleh HRD saat sesi dibuka.</p>
+            </div>
+            <a href="#modul-tes">Lihat modul tes</a>
+          </div>
         </div>
+        <figure class="portal-campus">
+          <img src="gedung-sekolah.png" alt="Tampak depan gedung sekolah" onerror="this.hidden=true">
+          <figcaption>Kampus Salam Cahaya Qur’an Depok</figcaption>
+        </figure>
       </section>
-      <section class="stages">
-        <h2>Kategori tes</h2>
+      <section class="portal-modules" id="modul-tes" aria-labelledby="modules-title">
+        <h2 id="modules-title">Modul tes</h2>
+        <ul class="portal-cards">
+          <li class="portal-module">
+            <h3>Aptitude Test [IQ]</h3><small>30 menit</small>
+            <p>Penalaran verbal, numerik, dan visual.</p>
+          </li>
+          <li class="portal-module">
+            <h3>Working Style Test [VAK]</h3><small>15 menit</small>
+            <p>Preferensi dalam memahami dan mempelajari informasi.</p>
+          </li>
+          <li class="portal-module">
+            <h3>DISC Test</h3><small>15 menit</small>
+            <p>Preferensi perilaku dan komunikasi dalam bekerja.</p>
+          </li>
+        </ul>
+      </section>
+      <details class="portal-guide" id="panduan">
+        <summary>Panduan pelamar</summary>
         <ol>
-          <li><div><strong>Aptitude Test [IQ]</strong><small>30 menit</small></div></li>
-          <li><div><strong>Working Style Test [VAK]</strong><small>15 menit</small></div></li>
-          <li><div><strong>DISC Test</strong><small>15 menit</small></div></li>
+          <li>Tunggu jadwal dan kode akses dari HRD.</li>
+          <li>Siapkan perangkat, koneksi internet yang stabil, dan tempat yang tenang.</li>
+          <li>Kerjakan asesmen secara mandiri sesuai waktu yang tersedia.</li>
         </ol>
-        <p class="availability" role="status">Tes resmi belum dibuka.</p>
-      </section>
+      </details>
     </div>`;
 }
 
@@ -415,9 +435,21 @@ function dashboard() {
 
 function route() {
   const isHrd = location.hash === '#hrd';
-  navigation.href = isHrd ? '#pelamar' : '#hrd';
+  portalNav.hidden = isHrd;
+  navigation.href = isHrd ? '#beranda' : '#hrd';
   navigation.textContent = isHrd ? 'Halaman pelamar' : 'Masuk HRD';
-  if (!isHrd) { home(); return; }
+  if (!isHrd) {
+    if (!main.querySelector('.portal-home')) home();
+    const activeLink = [...portalNav.querySelectorAll('a')].find(link => link.hash === location.hash);
+    portalNav.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    (activeLink ?? portalNav.firstElementChild).setAttribute('aria-current', 'location');
+    if (activeLink) {
+      const section = main.querySelector(activeLink.hash);
+      if (section instanceof HTMLDetailsElement) section.open = true;
+      section.scrollIntoView();
+    }
+    return;
+  }
   if (accessToken) dashboard();
   else signIn();
 }
