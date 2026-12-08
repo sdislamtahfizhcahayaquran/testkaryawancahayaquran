@@ -212,7 +212,14 @@ async function api(path, options = {}) {
     ...options,
     headers: { apikey: publicKey, ...(accessToken ? { Authorization: 'Bearer ' + accessToken } : {}), ...options.headers }
   });
-  if (!response.ok) throw new Error('Permintaan gagal (' + response.status + ').');
+  if (!response.ok) {
+    const error = new Error('Permintaan gagal (' + response.status + ').');
+    if (path.startsWith('/auth/')) {
+      const body = await response.json().catch(() => null);
+      error.code = body?.error_code;
+    }
+    throw error;
+  }
   return response.json();
 }
 
@@ -336,7 +343,16 @@ function signIn() {
       accessToken = account.access_token;
       dashboard();
     } catch (error) {
-      status.textContent = error.message + ' Periksa akun dan konfigurasi Supabase.';
+      switch (error.code) {
+        case 'invalid_credentials':
+          status.textContent = 'ID HRD atau kata sandi tidak sesuai. Pastikan akun HRD sudah dibuat dan gunakan kata sandi akun itu.';
+          break;
+        case 'email_not_confirmed':
+          status.textContent = 'Akun HRD belum dikonfirmasi di Supabase.';
+          break;
+        default:
+          status.textContent = error.message;
+      }
     } finally {
       button.disabled = false;
     }
