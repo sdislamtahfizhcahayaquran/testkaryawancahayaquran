@@ -108,48 +108,6 @@ main { padding-block: clamp(24px, 5vw, 58px); }
 .intro p { margin: 20px 0 28px; }
 .intro button { background: #a4f7d1; color: #092c21; box-shadow: 0 8px 26px #0006; }
 .intro button span { margin-left: 10px; }
-.relief {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  min-height: 285px;
-  perspective: 720px;
-  isolation: isolate;
-}
-.relief::before, .relief::after {
-  content: "";
-  position: absolute;
-  width: 91%;
-  aspect-ratio: 1;
-  border: 1px solid #92f6d545;
-  border-radius: 50%;
-  transform: rotateX(62deg) rotateZ(-22deg);
-}
-.relief::after { width: 72%; border-color: #92f6d568; }
-.star-stack {
-  position: relative;
-  width: min(88%, 310px);
-  aspect-ratio: 1;
-  transform-style: preserve-3d;
-  transform: rotateX(23deg) rotateY(-28deg) rotateZ(13deg);
-}
-.star-layer {
-  position: absolute;
-  inset: 0;
-  display: block;
-  clip-path: polygon(50% 0%, 64% 16%, 85% 15%, 84% 36%, 100% 50%, 84% 64%, 85% 85%, 64% 84%, 50% 100%, 36% 84%, 15% 85%, 16% 64%, 0% 50%, 16% 36%, 15% 15%, 36% 16%);
-  background: linear-gradient(145deg, #e6fff1 0%, #86e1b7 22%, #2c7f68 57%, #d9b980 100%);
-  transform: translateZ(var(--depth)) scale(var(--scale));
-}
-.star-layer::after {
-  content: "";
-  position: absolute;
-  inset: 4%;
-  clip-path: inherit;
-  background: conic-gradient(from 22.5deg, #23564c, #61b497, #215b4c, #123c33, #2d8a71, #205548, #7cceaf, #23564c);
-}
-.star-layer:last-child::after { background: conic-gradient(from 22.5deg, #195142, #96d7b9, #35896f, #daf6e2, #195142, #96d7b9, #35896f, #daf6e2, #195142); }
 .stages { background: transparent; border: 0; padding: 0; }
 .stages h2 { margin-bottom: 12px; }
 .stages ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -165,11 +123,40 @@ fieldset label:has(input:checked) { border-color: #a4f7d1; background: #1b3c31; 
 :focus-visible { outline-color: #a4f7d1; }
 @media (max-width: 760px) {
   .intro { grid-template-columns: 1fr; }
-  .relief { min-height: 180px; }
-  .star-stack { width: min(64%, 190px); }
-  .relief::before { width: min(90%, 270px); }
-  .relief::after { width: min(73%, 215px); }
   .stages ol { grid-template-columns: 1fr; }
+}
+
+/* Full-width image leads the page, followed by the three assessment stages. */
+header { background: #0c221b; }
+header .wrap { min-height: 74px; }
+#main:has(.intro) { width: 100%; padding-top: 0; }
+.grid { gap: clamp(30px, 5vw, 66px); }
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1120px);
+  justify-content: center;
+  align-items: end;
+  min-height: clamp(430px, 72vh, 740px);
+  padding: clamp(42px, 7vw, 100px) 24px;
+  border: 0;
+  border-radius: 0;
+  background:
+    linear-gradient(90deg, #061913ee 0%, #061913bb 34%, #06191308 80%),
+    linear-gradient(0deg, #0619138c, transparent 42%),
+    #16382a url("recruitment-campus.png") 65% center / cover no-repeat;
+}
+.hero-copy { width: min(100%, 600px); }
+.intro h1 { max-width: none; font-size: clamp(3rem, 7.8vw, 6.5rem); font-weight: 700; line-height: .99; letter-spacing: -.065em; }
+.intro p { max-width: 40ch; color: #edf6ee; }
+.intro button { border-radius: 7px; background: #dcebc6; color: #102a20; }
+.image-credit { position: absolute; right: 24px; bottom: 16px; padding: 3px 7px; border-radius: 4px; background: #061913d9; color: #dfede5; font-size: .75rem; }
+.stages { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+.stages h2 { font-size: clamp(1.25rem, 2.4vw, 1.8rem); margin-bottom: 18px; }
+.stages li, .stages li + li { background: #102b22; }
+@media (max-width: 660px) {
+  .intro { grid-template-columns: 1fr; min-height: 520px; padding: 44px 20px 54px; background-position: 72% center; background-image: linear-gradient(0deg, #061913fa 2%, #061913b5 38%, #06191300 84%), url("recruitment-campus.png"); }
+  .stages { width: calc(100% - 32px); }
+  .image-credit { right: 20px; }
 }
 </style>
 <header><div class="wrap"><div class="brand"><img src="yayasan.png" alt="Logo yayasan" onerror="if (!this.dataset.fallback) { this.dataset.fallback = 1; this.src = 'yayasan.jpg'; } else { this.hidden = true; }"><strong>Salam Cahaya Qur'an Depok</strong></div><a id="navigation" href="#hrd">Masuk HRD</a></div></header>
@@ -199,7 +186,7 @@ async function api(path, options = {}) {
 }
 
 function home() {
-  main.innerHTML = '<div class="grid"><section class="intro"><div><h1>Tes Rekrutmen</h1><p>Baca petunjuk sebelum memulai tes.</p><button id="instructions">Lihat petunjuk <span aria-hidden="true">→</span></button></div><div class="relief" aria-hidden="true"><div class="star-stack"><i class="star-layer" style="--depth:-44px;--scale:1.05"></i><i class="star-layer" style="--depth:-36px;--scale:1.02"></i><i class="star-layer" style="--depth:-28px;--scale:1"></i><i class="star-layer" style="--depth:-20px;--scale:0.96"></i><i class="star-layer" style="--depth:-12px;--scale:0.92"></i><i class="star-layer" style="--depth:0px;--scale:0.87"></i><i class="star-layer" style="--depth:12px;--scale:0.79"></i><i class="star-layer" style="--depth:24px;--scale:0.68"></i><i class="star-layer" style="--depth:36px;--scale:0.53"></i><i class="star-layer" style="--depth:48px;--scale:0.36"></i><i class="star-layer" style="--depth:58px;--scale:0.18"></i></div></div></section><section class="stages"><h2>Tahapan tes</h2><ol><li><div><strong>Aptitude</strong><small>Penalaran dan pemecahan masalah</small></div></li><li><div><strong>Working Style</strong><small>Kebiasaan dan cara bekerja</small></div></li><li><div><strong>DISC</strong><small>Preferensi perilaku dan komunikasi</small></div></li></ol></section></div>';
+  main.innerHTML = '<div class="grid"><section class="intro"><div class="hero-copy"><h1>Tes Rekrutmen</h1><p>Mulai proses seleksi untuk bergabung dengan tim Salam Cahaya Qur’an Depok.</p><button id="instructions">Lihat petunjuk <span aria-hidden="true">→</span></button></div><span class="image-credit">Ilustrasi lingkungan sekolah</span></section><section class="stages"><h2>Tahapan tes</h2><ol><li><div><strong>Aptitude</strong><small>Penalaran dan pemecahan masalah</small></div></li><li><div><strong>Working Style</strong><small>Kebiasaan dan cara bekerja</small></div></li><li><div><strong>DISC</strong><small>Preferensi perilaku dan komunikasi</small></div></li></ol></section></div>';
   document.querySelector('#instructions').onclick = showDemo;
 }
 
