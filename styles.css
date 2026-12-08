@@ -170,8 +170,8 @@ body.dark { background: var(--bg); }
 .q-no { font-weight: 800; letter-spacing: .02em; }
 .q-body { padding: 22px; }
 .q-prompt { font-size: 1.06rem; white-space: pre-line; }
-.q-fig { display: block; overflow-x: auto; margin-top: 16px; padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: #f6f8fb; text-align: center; }
-.q-fig img { max-width: 100%; height: auto; background: #fff; border-radius: 6px; }
+.q-fig { display: block; overflow-x: auto; overflow-y: hidden; margin-top: 16px; padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: #f6f8fb; text-align: center; }
+.q-fig img { display: block; margin: 0 auto; max-width: 100%; height: auto; background: #fff; border-radius: 6px; }
 .q-big { margin-top: 10px; }
 .opts { display: grid; gap: 10px; margin-top: 18px; }
 .opts.grid5 { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); }

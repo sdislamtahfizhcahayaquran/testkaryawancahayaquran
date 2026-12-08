@@ -1,8 +1,8 @@
-import { hrd, HRD_ID } from './api.js?v=20261208e';
-import { modules, aptitude, workingStyle, disc } from '../soal/questions.js?v=20261208e';
-import { scoreAll, VAK_LABEL, VAK_DESC, DISC_LABEL, DISC_DESC, DISC_COLOR, DEFAULT_IQ_CATEGORIES } from './scoring.js?v=20261208e';
-import { buildKeyWorkbook, parseKeyWorkbook } from './keys.js?v=20261208e';
-import { app, topbarSlot, esc, toast, dialog, confirmDialog, fmtDate, fmtDuration, formatToken, setDark, initials, $, $$ } from './ui.js?v=20261208e';
+import { hrd, HRD_ID } from './api.js?v=20261208f';
+import { modules, aptitude, workingStyle, disc } from '../soal/questions.js?v=20261208f';
+import { scoreAll, VAK_LABEL, VAK_DESC, DISC_LABEL, DISC_DESC, DISC_COLOR, DEFAULT_IQ_CATEGORIES } from './scoring.js?v=20261208f';
+import { buildKeyWorkbook, parseKeyWorkbook } from './keys.js?v=20261208f';
+import { app, topbarSlot, esc, toast, dialog, confirmDialog, fmtDate, fmtDuration, formatToken, setDark, initials, $, $$ } from './ui.js?v=20261208f';
 
 const DECISIONS = { '': 'Belum diputuskan', lolos: 'Lolos', dipertimbangkan: 'Dipertimbangkan', tidak_lolos: 'Tidak lolos' };
 const DECISION_BADGE = { '': 'gray', lolos: 'green', dipertimbangkan: 'yellow', tidak_lolos: 'red' };

@@ -1,6 +1,6 @@
 // Penilaian dihitung di dasbor HRD dari jawaban mentah + kunci yang diunggah HRD.
 // Karena dihitung ulang setiap kali dibuka, mengganti kunci langsung memperbarui semua hasil.
-import { aptitude, workingStyle, disc } from '../soal/questions.js?v=20261208e';
+import { aptitude, workingStyle, disc } from '../soal/questions.js?v=20261208f';
 
 export const VAK_LABEL = { V: 'Visual', A: 'Auditory', K: 'Kinesthetic' };
 export const VAK_DESC = {

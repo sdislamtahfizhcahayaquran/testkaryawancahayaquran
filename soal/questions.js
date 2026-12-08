@@ -4,7 +4,7 @@
 const abcde = ['a', 'b', 'c', 'd', 'e'];
 const t = (prompt, choices, extra = {}) => ({ prompt, options: choices.map((text, i) => ({ value: abcde[i] ?? String.fromCharCode(97 + i), text })), ...extra });
 const fig = (prompt, image, count = 5, labels) => ({
-  prompt, image: `soal/${image}`,
+  prompt, image: `soal/${image}?v=2`,
   options: Array.from({ length: count }, (_, i) => ({ value: String.fromCharCode(97 + i), text: labels ? labels[i] : `(${String.fromCharCode(97 + i)})` }))
 });
 const logic = s => t(`“${s}” Pernyataan ini adalah:`, ['Benar', 'Salah', 'Tidak keduanya']);
