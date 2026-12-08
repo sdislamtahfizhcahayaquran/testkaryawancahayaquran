@@ -5,8 +5,14 @@
 <title>Tes Rekrutmen · Salam Cahaya Qur’an Depok</title>
 <style>
 :root{color-scheme:light;--ink:#17382e;--paper:#faf8f2;--line:#d9e0d6;--accent:#15523c;--muted:#4b665a}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}header{border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:18px}header strong{font-size:1rem}.wrap{width:min(1080px,calc(100% - 36px));margin:auto}main{padding-block:clamp(40px,8vw,100px)}h1{font:500 clamp(2.65rem,6vw,5rem)/1 Georgia,serif;letter-spacing:-.045em;margin:0 0 24px}p{color:var(--muted)}a{color:var(--accent);text-underline-offset:4px}.grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,6vw,72px)}ol{padding:24px 30px 24px 54px;background:#eef1e8;border-radius:14px;margin:0}li{padding:14px 8px}li+li{border-top:1px solid var(--line)}button{border:0;border-radius:8px;background:var(--accent);color:white;padding:12px 18px;font:inherit;font-weight:650;cursor:pointer}button:disabled{opacity:.55;cursor:wait}input{font:inherit;color:inherit;padding:10px;border:1px solid #80998a;border-radius:7px;background:#fff;width:100%}label{display:block;margin:14px 0}label input{display:block;margin-top:4px}form{max-width:400px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.scroll{overflow:auto;margin-top:22px}table{border-collapse:collapse;width:100%;text-align:left;background:#fff}th,td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eef1e8}fieldset{border:1px solid var(--line);padding:12px 18px;margin-bottom:20px}fieldset label{display:flex;align-items:center;gap:10px}fieldset input{width:auto;margin:0}.status{min-height:1.6em}@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{width:calc(100% - 32px)}}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:46px;height:46px;object-fit:contain}.brand img[hidden]{display:none}
+header{background:#fff}header a{padding:6px 13px;border:1px solid var(--line);border-radius:20px;text-decoration:none;white-space:nowrap;font-size:.88rem}
+.grid{align-items:stretch;gap:20px}.intro{padding:clamp(24px,5vw,56px);border-radius:22px;background:#e9f0e8}.intro h1{font-size:clamp(2.5rem,5vw,4.2rem)}
+.stages{display:grid;align-content:center;background:white;border:1px solid var(--line);border-radius:22px;padding:22px 28px}.stages h2{margin:0;font-size:.9rem}
+.stages ol{list-style:none;counter-reset:stage;background:none;margin:0;padding:0}.stages li{counter-increment:stage;display:flex;align-items:center;gap:12px;padding:12px 0;font-weight:550}.stages li::before{content:counter(stage,decimal-leading-zero);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#e9f0e8;font-size:.75rem}
+:focus-visible{outline:2px solid #236f8a;outline-offset:3px}
 </style>
-<header><div class="wrap"><strong>Salam Cahaya Qur'an Depok</strong><a id="navigation" href="#hrd">Masuk HRD</a></div></header>
+<header><div class="wrap"><div class="brand"><img src="logo-yayasan.png" alt="" onerror="this.hidden=true"><strong>Salam Cahaya Qur'an Depok</strong></div><a id="navigation" href="#hrd">Masuk HRD</a></div></header>
 <main class="wrap" id="main"></main>
 <script type="module">
 const main = document.querySelector('#main');
@@ -32,7 +38,7 @@ async function api(path, options = {}) {
 }
 
 function home() {
-  main.innerHTML = '<div class="grid"><section><h1>Tes Rekrutmen</h1><p>Baca petunjuk sebelum memulai tes.</p><button id="instructions">Lihat petunjuk</button></section><ol><li>Aptitude</li><li>Working Style</li><li>DISC</li></ol></div>';
+  main.innerHTML = '<div class="grid"><section class="intro"><h1>Tes Rekrutmen</h1><p>Baca petunjuk sebelum memulai tes.</p><button id="instructions">Lihat petunjuk</button></section><section class="stages"><h2>Tahapan tes</h2><ol><li>Aptitude</li><li>Working Style</li><li>DISC</li></ol></section></div>';
   document.querySelector('#instructions').onclick = showDemo;
 }
 
@@ -67,9 +73,13 @@ function signIn() {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(Object.fromEntries(new FormData(form)))
       });
+      const userId = account.user?.id;
+      if (!userId || !account.access_token) throw new Error('Identitas akun tidak tersedia.');
       accessToken = account.access_token;
-      const membership = await api('/rest/v1/recruitment_hrd?select=user_id&limit=1');
-      if (!membership.length) throw new Error('Akun ini belum terdaftar sebagai HRD.');
+      const membership = await api('/rest/v1/recruitment_hrd?select=user_id&user_id=eq.' + encodeURIComponent(userId));
+      if (!Array.isArray(membership) || !membership.some(entry => entry.user_id === userId)) {
+        throw new Error('Akun ini belum terdaftar sebagai HRD.');
+      }
       dashboard();
     } catch (error) {
       accessToken = undefined;
