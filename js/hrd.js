@@ -1,8 +1,8 @@
-import { hrd, HRD_ID } from './api.js?v=20261208h';
-import { modules, aptitude, workingStyle, disc } from '../soal/questions.js?v=20261208h';
-import { scoreAll, VAK_LABEL, VAK_DESC, DISC_LABEL, DISC_DESC, DISC_COLOR, DEFAULT_IQ_CATEGORIES } from './scoring.js?v=20261208h';
-import { buildKeyWorkbook, parseKeyWorkbook } from './keys.js?v=20261208h';
-import { app, topbarSlot, esc, toast, dialog, confirmDialog, fmtDate, fmtDuration, formatToken, setDark, initials, $, $$ } from './ui.js?v=20261208h';
+import { hrd, HRD_ID } from './api.js?v=20261208i';
+import { modules, aptitude, workingStyle, disc } from '../soal/questions.js?v=20261208i';
+import { scoreAll, VAK_LABEL, VAK_DESC, DISC_LABEL, DISC_DESC, DISC_COLOR, DEFAULT_IQ_CATEGORIES } from './scoring.js?v=20261208i';
+import { buildKeyWorkbook, parseKeyWorkbook } from './keys.js?v=20261208i';
+import { app, topbarSlot, esc, toast, dialog, confirmDialog, fmtDate, fmtDuration, formatToken, setDark, initials, $, $$ } from './ui.js?v=20261208i';
 
 const DECISIONS = { '': 'Belum diputuskan', lolos: 'Lolos', dipertimbangkan: 'Dipertimbangkan', tidak_lolos: 'Tidak lolos' };
 const DECISION_BADGE = { '': 'gray', lolos: 'green', dipertimbangkan: 'yellow', tidak_lolos: 'red' };
@@ -469,7 +469,7 @@ function answerSheetAoa(r) {
     ['Tanggal', ':', localDate(r.atts.map(a => a.started_at).sort()[0])],
     [],
     ['Aptitude Test [IQ]', '', '', '', '', 'Working Style Test [VAK]', '', '', 'Attitude Test [DISC]'],
-    ['No', 'Jawaban', 'No', 'Jawaban', '', 'No', 'Jawaban', '', 'No', 'Mirip', 'Tidak Mirip']
+    ['No', 'Jawaban', 'No', 'Jawaban', '', 'No', 'Jawaban', '', 'No', 'M', 'TM']
   ];
   for (let i = 0; i < 30; i++) {
     const n1 = i + 1, n2 = i + 31;
@@ -542,7 +542,7 @@ function exportExcel(rows) {
   };
   vertical('Jawaban IQ', 'aptitude', aptitude.length, data.keys.aptitude && Object.keys(data.keys.aptitude).length ? data.keys.aptitude : null);
   vertical('Jawaban VAK', 'working_style', workingStyle.length);
-  const discAoa = [['No', ...done.flatMap(r => [`${r.c.full_name} (Mirip)`, `${r.c.full_name} (Tidak Mirip)`])]];
+  const discAoa = [['No', ...done.flatMap(r => [`${r.c.full_name} (M)`, `${r.c.full_name} (TM)`])]];
   for (let n = 1; n <= disc.length; n++) discAoa.push([n, ...done.flatMap(r => [UP(ansOf(r, 'disc')[n]?.m), UP(ansOf(r, 'disc')[n]?.l)])]);
   const dws = utils.aoa_to_sheet(discAoa);
   dws['!cols'] = [{ wch: 6 }, ...done.flatMap(r => [{ wch: Math.max(12, r.c.full_name.length + 9) }, { wch: Math.max(14, r.c.full_name.length + 15) }])];

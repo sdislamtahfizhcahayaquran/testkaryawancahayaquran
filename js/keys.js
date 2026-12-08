@@ -1,6 +1,6 @@
 // Unduh / unggah kunci jawaban dalam bentuk Excel.
-import { aptitude, workingStyle, disc } from '../soal/questions.js?v=20261208h';
-import { VAK_SUGGESTED, DEFAULT_IQ_CATEGORIES } from './scoring.js?v=20261208h';
+import { aptitude, workingStyle, disc } from '../soal/questions.js?v=20261208i';
+import { VAK_SUGGESTED, DEFAULT_IQ_CATEGORIES } from './scoring.js?v=20261208i';
 
 const SHEETS = { iq: 'Kunci IQ', vak: 'Kunci VAK', disc: 'Kunci DISC', cat: 'Kategori IQ' };
 const short = (s, n = 70) => (s.length > n ? s.slice(0, n - 1) + '…' : s).replace(/\n/g, ' ');
