@@ -88,7 +88,7 @@ body {
 }
 header { background: #0a201b; }
 header a { background: #122d25; color: var(--ink); }
-.brand img { background: #f6f8f3; border-radius: 9px; padding: 3px; }
+.brand img { background: transparent; border-radius: 0; padding: 0; }
 main { padding-block: clamp(24px, 5vw, 58px); }
 .grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .intro {
@@ -143,20 +143,35 @@ header .wrap { min-height: 74px; }
   background:
     linear-gradient(90deg, #061913ee 0%, #061913bb 34%, #06191308 80%),
     linear-gradient(0deg, #0619138c, transparent 42%),
-    #16382a url("recruitment-campus.png") 65% center / cover no-repeat;
+    #16382a;
 }
 .hero-copy { width: min(100%, 600px); }
 .intro h1 { max-width: none; font-size: clamp(3rem, 7.8vw, 6.5rem); font-weight: 700; line-height: .99; letter-spacing: -.065em; }
 .intro p { max-width: 40ch; color: #edf6ee; }
 .intro button { border-radius: 7px; background: #dcebc6; color: #102a20; }
-.image-credit { position: absolute; right: 24px; bottom: 16px; padding: 3px 7px; border-radius: 4px; background: #061913d9; color: #dfede5; font-size: .75rem; }
+
 .stages { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
 .stages h2 { font-size: clamp(1.25rem, 2.4vw, 1.8rem); margin-bottom: 18px; }
 .stages li, .stages li + li { background: #102b22; }
 @media (max-width: 660px) {
-  .intro { grid-template-columns: 1fr; min-height: 520px; padding: 44px 20px 54px; background-position: 72% center; background-image: linear-gradient(0deg, #061913fa 2%, #061913b5 38%, #06191300 84%), url("recruitment-campus.png"); }
+  .intro { grid-template-columns: 1fr; min-height: 520px; padding: 44px 20px 54px; background-position: 72% center; background-image: linear-gradient(0deg, #061913fa 2%, #061913b5 38%, #06191300 84%); }
   .stages { width: calc(100% - 32px); }
-  .image-credit { right: 20px; }
+
+}
+
+.brand strong { font-size: clamp(.85rem, 1.6vw, 1.08rem); font-weight: 640; letter-spacing: -.012em; }
+.intro { isolation: isolate; min-height: clamp(360px, 65vh, 660px); }
+.intro .campus-photo { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 65% center; }
+.intro .campus-photo[hidden] { display: none; }
+.intro::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #071914e8 5%, #071914a6 45%, #07191412 85%); }
+.intro h1 { font-size: clamp(2.7rem, 6.5vw, 5.25rem); line-height: 1.04; letter-spacing: -.055em; font-weight: 720; }
+.intro p { font-size: clamp(.98rem, 1.65vw, 1.18rem); line-height: 1.6; max-width: 43ch; }
+.stages h2 { font-weight: 680; letter-spacing: -.03em; }
+.stages strong { font-size: 1.04rem; }
+.stages small { font-size: .88rem; line-height: 1.45; }
+@media (max-width: 660px) {
+  .intro::after { background: linear-gradient(0deg, #071914f2 5%, #07191499 55%, #07191422 100%); }
+  .intro .campus-photo { object-position: 72% center; }
 }
 </style>
 <header><div class="wrap"><div class="brand"><img src="yayasan.png" alt="Logo yayasan" onerror="if (!this.dataset.fallback) { this.dataset.fallback = 1; this.src = 'yayasan.jpg'; } else { this.hidden = true; }"><strong>Salam Cahaya Qur'an Depok</strong></div><a id="navigation" href="#hrd">Masuk HRD</a></div></header>
@@ -186,7 +201,7 @@ async function api(path, options = {}) {
 }
 
 function home() {
-  main.innerHTML = '<div class="grid"><section class="intro"><div class="hero-copy"><h1>Tes Rekrutmen</h1><p>Mulai proses seleksi untuk bergabung dengan tim Salam Cahaya Qur’an Depok.</p><button id="instructions">Lihat petunjuk <span aria-hidden="true">→</span></button></div><span class="image-credit">Ilustrasi lingkungan sekolah</span></section><section class="stages"><h2>Tahapan tes</h2><ol><li><div><strong>Aptitude</strong><small>Penalaran dan pemecahan masalah</small></div></li><li><div><strong>Working Style</strong><small>Kebiasaan dan cara bekerja</small></div></li><li><div><strong>DISC</strong><small>Preferensi perilaku dan komunikasi</small></div></li></ol></section></div>';
+  main.innerHTML = '<div class="grid"><section class="intro"><img class="campus-photo" src="gedung-sekolah.jpg" alt="" onerror="this.hidden=true"><div class="hero-copy"><h1>Tes Rekrutmen</h1><p>Mulai proses seleksi untuk bergabung dengan tim Salam Cahaya Qur’an Depok.</p><button id="instructions">Lihat petunjuk <span aria-hidden="true">→</span></button></div></section><section class="stages"><h2>Tahapan tes</h2><ol><li><div><strong>Aptitude</strong><small>Penalaran dan pemecahan masalah</small></div></li><li><div><strong>Working Style</strong><small>Kebiasaan dan cara bekerja</small></div></li><li><div><strong>DISC</strong><small>Preferensi perilaku dan komunikasi</small></div></li></ol></section></div>';
   document.querySelector('#instructions').onclick = showDemo;
 }
 
