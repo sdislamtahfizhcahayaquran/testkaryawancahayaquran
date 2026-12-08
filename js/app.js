@@ -1,5 +1,5 @@
-import { renderHome, renderLobby, leaveExam } from './candidate.js?v=20261208f';
-import { renderHrd } from './hrd.js?v=20261208f';
+import { renderHome, renderLobby, leaveExam } from './candidate.js?v=20261208g';
+import { renderHrd } from './hrd.js?v=20261208g';
 
 function route() {
   const hash = location.hash;

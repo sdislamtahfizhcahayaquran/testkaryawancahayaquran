@@ -1,8 +1,8 @@
-import { hrd, HRD_ID } from './api.js?v=20261208f';
-import { modules, aptitude, workingStyle, disc } from '../soal/questions.js?v=20261208f';
-import { scoreAll, VAK_LABEL, VAK_DESC, DISC_LABEL, DISC_DESC, DISC_COLOR, DEFAULT_IQ_CATEGORIES } from './scoring.js?v=20261208f';
-import { buildKeyWorkbook, parseKeyWorkbook } from './keys.js?v=20261208f';
-import { app, topbarSlot, esc, toast, dialog, confirmDialog, fmtDate, fmtDuration, formatToken, setDark, initials, $, $$ } from './ui.js?v=20261208f';
+import { hrd, HRD_ID } from './api.js?v=20261208g';
+import { modules, aptitude, workingStyle, disc } from '../soal/questions.js?v=20261208g';
+import { scoreAll, VAK_LABEL, VAK_DESC, DISC_LABEL, DISC_DESC, DISC_COLOR, DEFAULT_IQ_CATEGORIES } from './scoring.js?v=20261208g';
+import { buildKeyWorkbook, parseKeyWorkbook } from './keys.js?v=20261208g';
+import { app, topbarSlot, esc, toast, dialog, confirmDialog, fmtDate, fmtDuration, formatToken, setDark, initials, $, $$ } from './ui.js?v=20261208g';
 
 const DECISIONS = { '': 'Belum diputuskan', lolos: 'Lolos', dipertimbangkan: 'Dipertimbangkan', tidak_lolos: 'Tidak lolos' };
 const DECISION_BADGE = { '': 'gray', lolos: 'green', dipertimbangkan: 'yellow', tidak_lolos: 'red' };
@@ -131,7 +131,7 @@ function renderList() {
   const keyWarn = cov.aptitude < 60 || cov.working_style < 30 || cov.disc < 24;
   app.innerHTML = `<div class="page">
     <div class="hrd-top"><div><p class="eyebrow">Dasbor HRD</p><h1>Seleksi Calon Karyawan</h1></div>
-      <div class="toolbar"><button class="btn btn-outline" id="refresh">↻ Muat ulang</button><button class="btn btn-outline" id="export" ${rows.length ? '' : 'disabled'}>⬇ Rekap Excel</button><button class="btn btn-teal" id="add">+ Tambah Pelamar</button></div></div>
+      <div class="toolbar"><button class="btn btn-outline" id="refresh">↻ Muat ulang</button><button class="btn btn-outline" id="export" ${rows.length ? '' : 'disabled'}>⬇ Excel (rekap + jawaban)</button><button class="btn btn-teal" id="add">+ Tambah Pelamar</button></div></div>
     ${keyWarn ? `<p class="note warn" style="margin-bottom:16px">Kunci jawaban belum lengkap (IQ ${cov.aptitude}/60 · VAK ${cov.working_style}/30 · DISC ${cov.disc}/24). Skor akan muncul setelah kunci diunggah di menu <a href="#hrd/kunci">Kunci Jawaban</a>.</p>` : ''}
     <div class="stats">
       <div class="card stat"><b>${rows.length}</b><span>Total pelamar</span></div>
@@ -248,7 +248,7 @@ function renderDetail(id) {
     <div class="hrd-top">
       <div><p class="eyebrow"><a href="#hrd" class="no-print" style="color:inherit;text-decoration:none">← Daftar pelamar</a></p>
         <div style="display:flex;align-items:center;gap:14px"><span class="avatar">${esc(initials(c.full_name))}</span><div><h1>${esc(c.full_name)}</h1><p class="muted">${esc(c.position || 'Posisi belum diisi')} · Token <span class="token">${esc(formatToken(c.token))}</span> · ${STATUS_BADGE[r.status]}</p></div></div></div>
-      <div class="toolbar no-print"><button class="btn btn-outline" id="inv">Salin undangan</button><button class="btn btn-outline" onclick="print()">🖨 Cetak laporan</button><button class="btn btn-danger" id="del">Hapus</button></div>
+      <div class="toolbar no-print"><button class="btn btn-primary" id="sheet" ${r.atts.length ? '' : 'disabled'}>⬇ Lembar jawaban (Excel)</button><button class="btn btn-outline" id="inv">Salin undangan</button><button class="btn btn-outline" onclick="print()">🖨 Cetak laporan</button><button class="btn btn-danger" id="del">Hapus</button></div>
     </div>
     <div class="detail-grid">
       <section class="card full">
@@ -285,6 +285,7 @@ function renderDetail(id) {
     </div></div>`;
 
   $('#inv').onclick = () => showToken(c);
+  $('#sheet').onclick = () => downloadAnswerSheet(r);
   $('#del').onclick = async () => {
     if (!(await confirmDialog('Hapus pelamar ini?', `Data, token, dan semua jawaban <b>${esc(c.full_name)}</b> akan dihapus permanen dan tidak bisa dikembalikan.`, 'Hapus permanen', 'btn-danger'))) return;
     try { await hrd.fetch('/rest/v1/recruitment_candidates?id=eq.' + c.id, { method: 'DELETE' }); toast('Pelamar dihapus'); location.hash = '#hrd'; }
@@ -453,44 +454,106 @@ function renderKeys() {
 }
 
 /* ---------------- ekspor Excel ---------------- */
+const UP = v => (v ? String(v).toUpperCase() : '-');
+const localDate = v => (v ? new Date(v).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }) : '');
+
+/** Lembar jawaban satu pelamar, tata letak seperti lembar jawaban Frexor (No | Jawaban, huruf kapital). */
+function answerSheetAoa(r) {
+  const ans = m => r.atts.find(a => a.module === m)?.answers ?? {};
+  const iq = ans('aptitude'), vak = ans('working_style'), dc = ans('disc');
+  const rows = [
+    ['LEMBAR JAWABAN TES REKRUTMEN'],
+    ['Nama', ':', r.c.full_name],
+    ['Posisi', ':', r.c.position || '-'],
+    ['Token', ':', formatToken(r.c.token)],
+    ['Tanggal', ':', localDate(r.atts.map(a => a.started_at).sort()[0])],
+    [],
+    ['Aptitude Test [IQ]', '', '', '', '', 'Working Style Test [VAK]', '', '', 'Attitude Test [DISC]'],
+    ['No', 'Jawaban', 'No', 'Jawaban', '', 'No', 'Jawaban', '', 'No', 'Mirip', 'Tidak Mirip']
+  ];
+  for (let i = 0; i < 30; i++) {
+    const n1 = i + 1, n2 = i + 31;
+    rows.push([
+      n1, UP(iq[n1]), n2, UP(iq[n2]), '',
+      n1, UP(vak[n1]), '',
+      ...(n1 <= 24 ? [n1, UP(dc[n1]?.m), UP(dc[n1]?.l)] : [])
+    ]);
+  }
+  return rows;
+}
+
+function answerSheet(r) {
+  const ws = window.XLSX.utils.aoa_to_sheet(answerSheetAoa(r));
+  ws['!cols'] = [{ wch: 9 }, { wch: 9 }, { wch: 9 }, { wch: 9 }, { wch: 3 }, { wch: 9 }, { wch: 9 }, { wch: 3 }, { wch: 9 }, { wch: 9 }, { wch: 12 }];
+  ws['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 10 } }, { s: { r: 6, c: 0 }, e: { r: 6, c: 3 } }, { s: { r: 6, c: 5 }, e: { r: 6, c: 6 } }, { s: { r: 6, c: 8 }, e: { r: 6, c: 10 } }, { s: { r: 1, c: 2 }, e: { r: 1, c: 6 } }, { s: { r: 2, c: 2 }, e: { r: 2, c: 6 } }];
+  return ws;
+}
+
+function sheetName(name, used) {
+  let base = String(name).replace(/[\\/?*[\]:]/g, ' ').trim().slice(0, 28) || 'Pelamar';
+  let n = base, i = 2;
+  while (used.has(n.toLowerCase())) n = `${base.slice(0, 25)} (${i++})`;
+  used.add(n.toLowerCase());
+  return n;
+}
+
+function downloadAnswerSheet(r) {
+  const { utils, writeFile } = window.XLSX;
+  const wb = utils.book_new();
+  utils.book_append_sheet(wb, answerSheet(r), sheetName(r.c.full_name, new Set()));
+  writeFile(wb, `lembar-jawaban-${r.c.full_name.replace(/[^\w]+/g, '-').toLowerCase()}.xlsx`, { compression: true });
+}
+
 function exportExcel(rows) {
   const { utils, writeFile } = window.XLSX;
   const wb = utils.book_new();
-  const head = ['No', 'Nama', 'Posisi', 'Kontak', 'Token', 'Terdaftar', 'Status', 'Selesai',
-    'IQ Benar', 'IQ Salah', 'IQ Kosong', 'IQ %', 'Kategori IQ', 'V', 'A', 'K', 'Gaya Kerja Dominan',
-    'DISC M-D', 'M-I', 'M-S', 'M-C', 'L-D', 'L-I', 'L-S', 'L-C', 'Selisih D', 'Selisih I', 'Selisih S', 'Selisih C', 'Profil DISC', 'DISC Dominan', 'Keputusan', 'Catatan HRD'];
   const statusText = { selesai: 'Selesai', berjalan: 'Sedang tes', sebagian: 'Belum lengkap', belum: 'Belum mulai' };
-  const local = v => (v ? new Date(v).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }) : '');
+  const noKey = 'Kunci belum diunggah';
+  const head = ['No', 'Nama', 'Posisi', 'Kontak', 'Token', 'Terdaftar', 'Status', 'Selesai',
+    'IQ Dijawab', 'IQ Benar', 'IQ Salah', 'IQ %', 'Kategori IQ', 'VAK Dijawab', 'V', 'A', 'K', 'Gaya Kerja Dominan',
+    'DISC Lengkap', 'M-D', 'M-I', 'M-S', 'M-C', 'L-D', 'L-I', 'L-S', 'L-C', 'Selisih D', 'Selisih I', 'Selisih S', 'Selisih C', 'Profil DISC', 'DISC Dominan', 'Keputusan', 'Catatan HRD'];
   const body = rows.map((r, i) => {
     const { aptitude: a, working_style: v, disc: d } = r.score;
-    return [i + 1, r.c.full_name, r.c.position, r.c.contact, formatToken(r.c.token), local(r.c.created_at), statusText[r.status], local(r.c.finished_at),
-      a?.keyed ? a.right : '', a?.keyed ? a.wrong : '', a ? a.blank : '', a?.keyed ? a.percent : '', a?.category ?? '',
-      v?.keyed ? v.counts.V : '', v?.keyed ? v.counts.A : '', v?.keyed ? v.counts.K : '', v?.dominantLabel ?? '',
-      ...(d?.keyed ? [...'DISC'].map(x => d.most[x]) : ['', '', '', '']),
-      ...(d?.keyed ? [...'DISC'].map(x => d.least[x]) : ['', '', '', '']),
-      ...(d?.keyed ? [...'DISC'].map(x => d.change[x]) : ['', '', '', '']),
-      d?.profile ?? '', d?.dominant?.map(x => DISC_LABEL[x]).join(' & ') ?? '', DECISIONS[r.c.hrd_decision], r.c.notes];
+    const dash = (cond, val) => (cond ? val : '-');
+    return [i + 1, r.c.full_name, r.c.position, r.c.contact, formatToken(r.c.token), localDate(r.c.created_at), statusText[r.status], localDate(r.c.finished_at),
+      a ? a.answered : '-', a ? dash(a.keyed, a.right) : '-', a ? dash(a.keyed, a.wrong) : '-', a ? dash(a.keyed, a.percent) : '-', a ? (a.keyed ? a.category : noKey) : '-',
+      v ? v.answered : '-', ...(v ? ['V', 'A', 'K'].map(x => dash(v.keyed, v.counts[x])) : ['-', '-', '-']), v ? (v.keyed ? v.dominantLabel : noKey) : '-',
+      d ? d.complete : '-',
+      ...[...'DISC'].map(x => (d?.keyed ? d.most[x] : '-')),
+      ...[...'DISC'].map(x => (d?.keyed ? d.least[x] : '-')),
+      ...[...'DISC'].map(x => (d?.keyed ? d.change[x] : '-')),
+      d ? (d.keyed ? d.profile : noKey) : '-', d?.keyed ? d.dominant.map(x => DISC_LABEL[x]).join(' & ') : '-', DECISIONS[r.c.hrd_decision], r.c.notes || '-'];
   });
   const rekap = utils.aoa_to_sheet([head, ...body]);
-  rekap['!cols'] = head.map((h, i) => ({ wch: i === 1 ? 28 : i === 32 ? 40 : Math.max(7, h.length + 2) }));
+  rekap['!cols'] = head.map((h, i) => ({ wch: i === 1 ? 28 : i === head.length - 1 ? 40 : Math.max(7, h.length + 2) }));
   rekap['!autofilter'] = { ref: rekap['!ref'] };
   utils.book_append_sheet(wb, rekap, 'Rekap');
 
-  const ansSheet = (title, moduleId, count, fmt) => {
-    const sheet = utils.aoa_to_sheet([['Nama', 'Token', ...Array.from({ length: count }, (_, i) => i + 1)],
-      ...rows.map(r => {
-        const a = r.atts.find(x => x.module === moduleId)?.answers ?? {};
-        return [r.c.full_name, formatToken(r.c.token), ...Array.from({ length: count }, (_, i) => fmt(a[i + 1]))];
-      })]);
-    sheet['!cols'] = [{ wch: 28 }, { wch: 11 }];
+  // Matriks jawaban: satu baris per pelamar, kolom = nomor soal, huruf kapital.
+  const matrix = (title, moduleId, count, keyRow) => {
+    const aoa = [['Nama', 'Token', ...Array.from({ length: count }, (_, i) => i + 1)]];
+    if (keyRow) aoa.push(['KUNCI', '', ...Array.from({ length: count }, (_, i) => UP(keyRow[i + 1]))]);
+    rows.forEach(r => {
+      const a = r.atts.find(x => x.module === moduleId)?.answers ?? {};
+      aoa.push([r.c.full_name, formatToken(r.c.token), ...Array.from({ length: count }, (_, i) => UP(a[i + 1]))]);
+    });
+    const sheet = utils.aoa_to_sheet(aoa);
+    sheet['!cols'] = [{ wch: 28 }, { wch: 11 }, ...Array.from({ length: count }, () => ({ wch: 4 }))];
     utils.book_append_sheet(wb, sheet, title);
   };
-  ansSheet('Jawaban IQ', 'aptitude', aptitude.length, v => v ?? '');
-  if (data.keys.aptitude) {
-    const keyRow = utils.aoa_to_sheet([['Kunci IQ', '', ...aptitude.map((_, i) => data.keys.aptitude[i + 1] ?? '')]]);
-    utils.sheet_add_aoa(wb.Sheets['Jawaban IQ'], utils.sheet_to_json(keyRow, { header: 1 }), { origin: -1 });
-  }
-  ansSheet('Jawaban VAK', 'working_style', workingStyle.length, v => v ?? '');
-  ansSheet('Jawaban DISC', 'disc', disc.length, v => (v ? `${v.m ?? '-'}/${v.l ?? '-'}` : ''));
+  matrix('Jawaban IQ', 'aptitude', aptitude.length, data.keys.aptitude && Object.keys(data.keys.aptitude).length ? data.keys.aptitude : null);
+  matrix('Jawaban VAK', 'working_style', workingStyle.length);
+  const discAoa = [['Nama', 'Token', ...disc.flatMap((_, i) => [`${i + 1} Mirip`, `${i + 1} Tdk Mirip`])]];
+  rows.forEach(r => {
+    const a = r.atts.find(x => x.module === 'disc')?.answers ?? {};
+    discAoa.push([r.c.full_name, formatToken(r.c.token), ...disc.flatMap((_, i) => [UP(a[i + 1]?.m), UP(a[i + 1]?.l)])]);
+  });
+  const dws = utils.aoa_to_sheet(discAoa);
+  dws['!cols'] = [{ wch: 28 }, { wch: 11 }, ...disc.flatMap(() => [{ wch: 8 }, { wch: 11 }])];
+  utils.book_append_sheet(wb, dws, 'Jawaban DISC');
+
+  // Lembar jawaban per pelamar (format No | Jawaban).
+  const used = new Set(['rekap', 'jawaban iq', 'jawaban vak', 'jawaban disc']);
+  rows.filter(r => r.atts.length).forEach(r => utils.book_append_sheet(wb, answerSheet(r), sheetName(r.c.full_name, used)));
   writeFile(wb, `rekap-tes-rekrutmen-${new Date().toISOString().slice(0, 10)}.xlsx`, { compression: true });
 }
