@@ -44,8 +44,6 @@ p { color: var(--muted); }
 button { min-height: 44px; border: 0; border-radius: 9px; background: var(--green); color: white; padding: 10px 17px; cursor: pointer; font: inherit; font-weight: 650; }
 button:hover:not(:disabled) { background: #205846; }
 button:disabled { opacity: .52; cursor: default; }
-.intro button { background: var(--mint); color: var(--green); }
-.intro button:hover { background: #fff; }
 :focus-visible { outline: 3px solid #297369; outline-offset: 3px; }
 .panel { max-width: 650px; margin-inline: auto; background: white; border: 1px solid var(--line); border-radius: 22px; padding: clamp(22px, 5vw, 48px); }
 .panel h1 + p { margin: 16px 0 24px; }
@@ -53,21 +51,6 @@ button:disabled { opacity: .52; cursor: default; }
 input, select { font: inherit; color: inherit; padding: 11px; border: 1px solid #91a69b; border-radius: 9px; background: #fff; width: 100%; }
 label { display: block; margin: 15px 0; font-size: .93rem; font-weight: 600; }
 label input, label select { display: block; margin-top: 5px; }
-.consent { display: flex; align-items: flex-start; gap: 10px; }
-.consent input { width: auto; accent-color: var(--green); }
-.candidate-contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
-.candidate-contact label { margin: 0; }
-.field-note { display: block; margin-top: 5px; font-weight: 400; }
-.form-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-.form-actions button[type="button"] { border: 1px solid var(--line); background: transparent; color: inherit; }
-@media (max-width: 520px) {
-  .candidate-contact { grid-template-columns: 1fr; gap: 15px; }
-}
-fieldset { border: 0; padding: 0; margin: 22px 0; min-width: 0; }
-legend { font-size: 1.12rem; font-weight: 650; }
-fieldset label { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
-fieldset label:has(input:checked) { border-color: #3d735d; background: #edf6ee; }
-fieldset input { width: auto; margin: 0; accent-color: var(--green); }
 .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 22px 0 12px; }
 .toolbar button:not(#download) { border: 1px solid var(--line); background: white; color: var(--green); }
 .scroll { overflow: auto; margin-top: 14px; border: 1px solid var(--line); border-radius: 14px; }
@@ -116,8 +99,6 @@ main { padding-block: clamp(24px, 5vw, 58px); }
 .intro::after { content: none; }
 .intro h1 { max-width: 11ch; font-size: clamp(3rem, 7.5vw, 6.3rem); font-weight: 740; text-wrap: initial; }
 .intro p { margin: 20px 0 28px; }
-.intro button { background: #a4f7d1; color: #092c21; box-shadow: 0 8px 26px #0006; }
-.intro button span { margin-left: 10px; }
 .stages { background: transparent; border: 0; padding: 0; }
 .stages h2 { margin-bottom: 12px; }
 .stages ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -129,7 +110,6 @@ button { background: #a4f7d1; color: #092c21; }
 button:hover:not(:disabled) { background: #ccfae4; }
 .toolbar button:not(#download) { color: var(--ink); }
 th { background: #1a3930; }
-fieldset label:has(input:checked) { border-color: #a4f7d1; background: #1b3c31; }
 :focus-visible { outline-color: #a4f7d1; }
 @media (max-width: 760px) {
   .intro { grid-template-columns: 1fr; }
@@ -158,7 +138,6 @@ header .wrap { min-height: 74px; }
 .hero-copy { width: min(100%, 600px); }
 .intro h1 { max-width: none; font-size: clamp(3rem, 7.8vw, 6.5rem); font-weight: 700; line-height: .99; letter-spacing: -.065em; }
 .intro p { max-width: 40ch; color: #edf6ee; }
-.intro button { border-radius: 7px; background: #dcebc6; color: #102a20; }
 
 .stages { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
 .stages h2 { font-size: clamp(1.25rem, 2.4vw, 1.8rem); margin-bottom: 18px; }
@@ -179,6 +158,7 @@ header .wrap { min-height: 74px; }
 .stages h2 { font-weight: 680; letter-spacing: -.03em; }
 .stages strong { font-size: 1.04rem; }
 .stages small { font-size: .88rem; line-height: 1.45; }
+.availability { margin-top: 16px; font-size: .92rem; }
 @media (max-width: 660px) {
   .intro { align-content: end; min-height: 435px; padding-bottom: 36px; background: #071914; }
   .intro::after { background: linear-gradient(0deg, #071914 42%, #07191400 72%); }
@@ -242,62 +222,6 @@ body:has(.hrd-dashboard) { background: #f2f5f1; }
 .hrd-results td:nth-child(4) { min-width: 180px; max-width: 340px; overflow-wrap: anywhere; }
 .hrd-results td:last-child { white-space: nowrap; }
 .hrd-results tbody tr:nth-child(even) { background: #f7faf8; }
-body:has(.assessment) { background: #edf3ee; }
-.assessment {
-  color-scheme: light;
-  --ink: #183026;
-  --muted: #4d655a;
-  --line: #d5e3da;
-  color: var(--ink);
-}
-.assessment-session {
-  position: sticky;
-  top: 8px;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 8px 24px;
-  align-items: center;
-  padding: clamp(12px, 3vw, 22px);
-  border-radius: 16px;
-  background: #143e30;
-  box-shadow: 0 6px 18px #15332924;
-  color: #f4fff8;
-}
-.assessment-session h1 { font-size: clamp(1rem, 3vw, 1.65rem); letter-spacing: -.025em; }
-.assessment-candidate { color: #cfebdc; font-size: .8rem; overflow-wrap: anywhere; }
-.assessment-time { padding: 6px 13px; border-radius: 10px; background: #d6f0e2; color: #163e31; text-align: center; }
-.assessment-time span { display: block; font-size: .72rem; }
-.assessment-time strong { display: block; font: 700 clamp(1.15rem, 4vw, 1.8rem)/1.2 ui-monospace, monospace; }
-.assessment-time[data-urgent="true"] { background: #ffe6bb; color: #652d00; }
-.assessment-progress { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; font-size: .8rem; color: #cfebdc; }
-.assessment-progress progress { width: auto; min-width: 0; flex: 1; height: 8px; accent-color: #aadfbe; }
-.assessment-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 280px); align-items: start; gap: 16px; margin-top: 16px; }
-.assessment-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: clamp(16px, 3vw, 26px); }
-.assessment-card h2, .assessment-card legend { font-size: clamp(1rem, 2vw, 1.3rem); line-height: 1.4; }
-.assessment-number { font-size: .84rem; font-weight: 700; color: #365e4c; scroll-margin-top: 120px; }
-.assessment-card fieldset { margin: 13px 0 20px; }
-.assessment-card fieldset label { margin: 9px 0 0; background: #f7faf8; color: var(--ink); }
-.assessment-card fieldset label:has(input:checked) { background: #e4f4e9; border-color: #438960; }
-.assessment-card fieldset input { accent-color: #22643f; }
-.assessment-actions, .assessment-numbers { display: flex; flex-wrap: wrap; gap: 8px; }
-.assessment-actions button, .assessment-card #finish-assessment { font-size: .87rem; }
-.assessment-card button { border: 1px solid var(--line); background: #f0f5f1; color: #1b4533; }
-.assessment-card button:hover:not(:disabled) { background: #e0eee4; }
-.assessment-card button:is(#next-question, #finish-assessment) { background: #226346; color: #fff; }
-.assessment-card button:is(#next-question, #finish-assessment):hover:not(:disabled) { background: #184a34; }
-.assessment-card button[aria-pressed="true"], .assessment-card button[data-flagged="true"] { background: #fff0cb; color: #72460f; }
-.assessment-card button[data-answered="true"]:not([data-flagged="true"]) { background: #dff2e5; }
-.assessment-card button[aria-current="step"] { outline: 2px solid #237159; outline-offset: 1px; }
-.assessment-card button:focus-visible { outline: 3px solid #276b77; outline-offset: 2px; }
-.assessment-numbers { margin: 14px 0; }
-.assessment-numbers button { min-width: 44px; padding-inline: 10px; }
-.assessment-note { font-size: .82rem; margin: 10px 0; }
-.assessment-card #finish-assessment, .assessment-card #back-form { width: 100%; }
-.assessment-card #back-form { margin-top: 8px; }
-@media (max-width: 720px) {
-  .assessment-layout { grid-template-columns: minmax(0, 1fr); }
-}
 </style>
 <header><div class="wrap"><div class="brand"><img src="yayasan.png" alt="Logo yayasan" onerror="if (!this.dataset.fallback) { this.dataset.fallback = 1; this.src = 'yayasan.jpg'; } else { this.hidden = true; }"><strong>Salam Cahaya Qur'an Depok</strong></div><a id="navigation" href="#hrd">Masuk HRD</a></div></header>
 <main class="wrap" id="main"></main>
@@ -310,25 +234,6 @@ const publicKey = 'sb_publishable_mmssq0fXy2NpgjCpN6IwUQ_atxpR0Zo';
 const hrdId = 'hrdcq';
 const hrdAuthEmail = 'hrdcq@hrd.cahayaquran.example';
 const names = { aptitude: 'Aptitude', working_style: 'Working Style', disc: 'DISC' };
-const demoTests = {
-  aptitude: { title: 'Aptitude Test [IQ]', minutes: 30, questions: [
-    ['Berapa hasil 12 + 8?', ['18', '20', '22']],
-    ['Angka berapa yang melanjutkan pola 3, 6, 12, 24?', ['36', '42', '48']],
-    ['Pensil digunakan untuk menulis. Gunting digunakan untuk apa?', ['Mengukur', 'Memotong', 'Mewarnai']]
-  ] },
-  disc: { title: 'DISC Test', minutes: 15, questions: [
-    ['Apa yang paling menggambarkan cara Anda berdiskusi?', ['Langsung ke inti', 'Mendengarkan dahulu', 'Mengajak semua berbicara']],
-    ['Apa yang biasanya Anda lakukan ketika tim harus mengambil keputusan?', ['Mengusulkan keputusan', 'Memeriksa pilihan yang ada', 'Mencari pendapat anggota tim']],
-    ['Apa yang biasanya Anda prioritaskan saat bekerja sama?', ['Menjaga ritme kerja', 'Mencapai target', 'Menjaga suasana tim']]
-  ] },
-  working_style: { title: 'Working Style Test [VAK]', minutes: 15, questions: [
-    ['Bagaimana Anda lebih mudah memahami petunjuk baru?', ['Melihat diagram', 'Mendengarkan penjelasan', 'Mencoba sendiri']],
-    ['Bagaimana Anda mengingat langkah suatu pekerjaan?', ['Membaca catatan', 'Mengucapkan langkahnya', 'Mengulangi praktiknya']],
-    ['Bagaimana Anda biasanya mengenalkan tugas baru kepada rekan?', ['Membuat panduan bergambar', 'Menjelaskan secara lisan', 'Mengajaknya mencoba bersama']]
-  ] }
-};
-let candidateDraft = new FormData();
-let demoTimer;
 let accessToken;
 let results = [];
 
@@ -349,10 +254,6 @@ async function api(path, options = {}) {
 }
 
 function home() {
-  const modules = ['aptitude', 'working_style', 'disc'].map(id => {
-    const { title, minutes, questions } = demoTests[id];
-    return '<li><div><strong>' + title + '</strong><small>' + questions.length + ' soal contoh · ' + minutes + ' menit</small></div></li>';
-  }).join('');
   main.innerHTML = `
     <div class="grid">
       <section class="intro">
@@ -360,183 +261,18 @@ function home() {
         <div class="hero-copy">
           <h1>Tes Rekrutmen</h1>
           <p>Mulai proses seleksi untuk bergabung dengan tim Salam Cahaya Qur’an Depok.</p>
-          <button id="instructions">Pilih kategori tes <span aria-hidden="true">→</span></button>
         </div>
       </section>
-      <section class="stages"><h2>Kategori simulasi</h2><ol>${modules}</ol></section>
+      <section class="stages">
+        <h2>Kategori tes</h2>
+        <ol>
+          <li><div><strong>Aptitude Test [IQ]</strong><small>30 menit</small></div></li>
+          <li><div><strong>Working Style Test [VAK]</strong><small>15 menit</small></div></li>
+          <li><div><strong>DISC Test</strong><small>15 menit</small></div></li>
+        </ol>
+        <p class="availability" role="status">Tes resmi belum dibuka.</p>
+      </section>
     </div>`;
-  document.querySelector('#instructions').onclick = showDemo;
-}
-
-function showDemo() {
-  const options = Object.entries(demoTests).map(([id, test]) => '<option value="' + id + '">' + test.title + ' · ' + test.minutes + ' menit</option>').join('');
-  main.innerHTML = `
-    <section class="panel">
-      <h1>Data Kandidat</h1>
-      <p>Pilih kategori untuk mengerjakan soal contoh. Timer dimulai saat Anda membuka soal. Gunakan data contoh untuk simulasi.</p>
-      <form id="candidate-form">
-        <label>Kategori tes<select name="assessment">${options}</select></label>
-        <label>Nama lengkap<input required maxlength="160" name="candidate_name" autocomplete="name"></label>
-        <label>Posisi yang dilamar<input required name="position"></label>
-        <div class="candidate-contact">
-          <label>Email<input required type="email" name="email" autocomplete="email"></label>
-          <label>No. WhatsApp<input required type="tel" name="whatsapp" autocomplete="tel"></label>
-        </div>
-        <label>Kota domisili<input required name="city" autocomplete="address-level2"></label>
-        <label>Kode akses dari HR<input type="password" disabled aria-describedby="access-note">
-          <small class="field-note" id="access-note">Kode akses hanya digunakan untuk tes resmi.</small>
-        </label>
-        <label class="consent"><input name="agreement" required type="checkbox">Saya menyatakan akan mengerjakan tes ini secara mandiri dan jujur.</label>
-        <div class="form-actions">
-          <button type="button" id="back-home">Kembali ke awal</button>
-          <button type="submit">Mulai simulasi</button>
-        </div>
-      </form>
-    </section>`;
-  const form = document.querySelector('#candidate-form');
-  const nameInput = form.elements.candidate_name;
-  for (const [field, value] of candidateDraft) {
-    if (field !== 'agreement') form.elements.namedItem(field).value = value;
-  }
-  form.elements.agreement.checked = candidateDraft.has('agreement');
-  form.oninput = () => { candidateDraft = new FormData(form); };
-  form.querySelector('#back-home').onclick = home;
-  nameInput.addEventListener('input', () => nameInput.setCustomValidity(''));
-  form.onsubmit = event => {
-    event.preventDefault();
-    const name = nameInput.value.trim();
-    if (!name) {
-      nameInput.setCustomValidity('Isi nama lengkap pelamar.');
-      nameInput.reportValidity();
-      return;
-    }
-    candidateDraft = new FormData(form);
-    candidateDraft.set('candidate_name', name);
-    startAssessment(demoTests[candidateDraft.get('assessment')]);
-  };
-}
-
-function startAssessment({ title, minutes, questions }) {
-  const answers = new Map();
-  const flagged = new Set();
-  const deadline = Date.now() + minutes * 60_000;
-  let current = 0;
-  main.innerHTML = `
-    <div class="assessment">
-      <div class="assessment-session">
-        <div>
-          <p class="assessment-candidate"></p>
-          <h1>${title}</h1>
-        </div>
-        <div class="assessment-time">
-          <span id="time-label">Sisa waktu</span>
-          <strong role="timer" aria-labelledby="time-label"></strong>
-        </div>
-        <div class="assessment-progress">
-          <span id="assessment-count"></span>
-          <progress max="${questions.length}" value="0" aria-label="Progres jawaban"></progress>
-        </div>
-      </div>
-      <div class="assessment-layout">
-        <section class="assessment-card" aria-label="Soal aktif">
-          <p class="assessment-number" tabindex="-1"></p>
-          <fieldset></fieldset>
-          <div class="assessment-actions">
-            <button id="previous-question">Sebelumnya</button>
-            <button id="flag-question" aria-pressed="false">Tandai ragu-ragu</button>
-            <button id="next-question">Selanjutnya</button>
-          </div>
-        </section>
-        <aside class="assessment-card" aria-labelledby="assessment-navigation">
-          <h2 id="assessment-navigation">Navigasi soal</h2>
-          <div class="assessment-numbers">${questions.map((_, i) => '<button>' + (i + 1) + '</button>').join('')}</div>
-          <p class="assessment-note" id="flagged-count"></p>
-          <button id="finish-assessment" disabled>Selesaikan simulasi</button>
-          <button id="back-form">Kembali ke formulir</button>
-        </aside>
-      </div>
-    </div>`;
-  const timer = main.querySelector('[role="timer"]');
-  const timeCard = main.querySelector('.assessment-time');
-  const questionNumber = main.querySelector('.assessment-number');
-  const fieldset = main.querySelector('fieldset');
-  const previous = main.querySelector('#previous-question');
-  const next = main.querySelector('#next-question');
-  const flag = main.querySelector('#flag-question');
-  const finish = main.querySelector('#finish-assessment');
-  const progress = main.querySelector('progress');
-  const answerCount = main.querySelector('#assessment-count');
-  const flaggedCount = main.querySelector('#flagged-count');
-  const questionButtons = main.querySelectorAll('.assessment-numbers button');
-  main.querySelector('.assessment-candidate').textContent = 'Simulasi · ' + candidateDraft.get('candidate_name');
-
-  function updateProgress() {
-    progress.value = answers.size;
-    answerCount.textContent = answers.size + ' dari ' + questions.length + ' terjawab';
-    flaggedCount.textContent = flagged.size + ' ditandai ragu-ragu';
-    finish.disabled = answers.size < questions.length;
-    flag.setAttribute('aria-pressed', String(flagged.has(current)));
-    questionButtons.forEach((button, i) => {
-      if (i === current) button.setAttribute('aria-current', 'step');
-      else button.removeAttribute('aria-current');
-      button.dataset.answered = String(answers.has(i));
-      button.dataset.flagged = String(flagged.has(i));
-      button.setAttribute('aria-label', 'Soal ' + (i + 1) + (answers.has(i) ? ', sudah dijawab' : ', belum dijawab') + (flagged.has(i) ? ', ragu-ragu' : ''));
-    });
-  }
-
-  function renderQuestion(index, moveFocus = true) {
-    if (Date.now() >= deadline) { finishDemo(true); return; }
-    current = index;
-    const [question, choices] = questions[index];
-    questionNumber.textContent = 'Soal ' + (index + 1) + ' dari ' + questions.length;
-    fieldset.innerHTML = '<legend>' + question + '</legend>' +
-      choices.map((choice, i) => '<label><input type="radio" name="answer" value="' + i + '"' +
-        (answers.get(index) === i ? ' checked' : '') + '>' + choice + '</label>').join('');
-    previous.disabled = index === 0;
-    next.disabled = index === questions.length - 1;
-    updateProgress();
-    if (moveFocus) questionNumber.focus();
-  }
-
-  function tick() {
-    const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-    const minutesLeft = String(Math.floor(remaining / 60)).padStart(2, '0');
-    const secondsLeft = String(remaining % 60).padStart(2, '0');
-    timer.textContent = minutesLeft + ':' + secondsLeft;
-    timeCard.dataset.urgent = String(remaining <= 60);
-    if (!remaining) finishDemo(true);
-  }
-
-  fieldset.onchange = event => {
-    answers.set(current, Number(event.target.value));
-    updateProgress();
-  };
-  questionButtons.forEach((button, i) => { button.onclick = () => renderQuestion(i); });
-  previous.onclick = () => renderQuestion(current - 1);
-  next.onclick = () => renderQuestion(current + 1);
-  flag.onclick = () => {
-    if (flagged.has(current)) flagged.delete(current);
-    else flagged.add(current);
-    updateProgress();
-  };
-  finish.onclick = () => finishDemo(Date.now() >= deadline);
-  main.querySelector('#back-form').onclick = () => {
-    clearInterval(demoTimer);
-    showDemo();
-  };
-  demoTimer = setInterval(tick, 250);
-  renderQuestion(0, false);
-  if (timer.isConnected) tick();
-}
-
-function finishDemo(expired) {
-  clearInterval(demoTimer);
-  main.innerHTML = '<section class="panel"><h1>Simulasi selesai</h1><p role="status">' +
-    (expired ? 'Waktu simulasi habis. Simulasi ditutup otomatis.' : 'Semua soal simulasi telah dijawab.') +
-    '</p><div class="toolbar"><button id="another-test">Pilih kategori tes</button><button id="home">Kembali ke awal</button></div></section>';
-  main.querySelector('#another-test').onclick = showDemo;
-  main.querySelector('#home').onclick = home;
 }
 
 function signIn() {
@@ -678,7 +414,6 @@ function dashboard() {
 }
 
 function route() {
-  clearInterval(demoTimer);
   const isHrd = location.hash === '#hrd';
   navigation.href = isHrd ? '#pelamar' : '#hrd';
   navigation.textContent = isHrd ? 'Halaman pelamar' : 'Masuk HRD';
