@@ -49,9 +49,11 @@ button:disabled { opacity: .52; cursor: default; }
 .panel { max-width: 650px; margin-inline: auto; background: white; border: 1px solid var(--line); border-radius: 22px; padding: clamp(22px, 5vw, 48px); }
 .panel h1 + p { margin: 16px 0 24px; }
 .panel h1 + button { margin-top: 24px; }
-input { font: inherit; color: inherit; padding: 11px; border: 1px solid #91a69b; border-radius: 9px; background: #fff; width: 100%; }
+input, select { font: inherit; color: inherit; padding: 11px; border: 1px solid #91a69b; border-radius: 9px; background: #fff; width: 100%; }
 label { display: block; margin: 15px 0; font-size: .93rem; font-weight: 600; }
-label input { display: block; margin-top: 5px; }
+label input, label select { display: block; margin-top: 5px; }
+.consent { display: flex; align-items: flex-start; gap: 10px; }
+.consent input { width: auto; accent-color: var(--green); }
 fieldset { border: 0; padding: 0; margin: 22px 0; min-width: 0; }
 legend { font-size: 1.12rem; font-weight: 650; }
 fieldset label { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
@@ -114,7 +116,7 @@ main { padding-block: clamp(24px, 5vw, 58px); }
 .stages li, .stages li + li { border: 1px solid var(--line); border-radius: 15px; padding: 16px; background: #112a24; }
 .stages li::before { background: #1e4236; color: #a4f7d1; }
 .panel, table, .toolbar button:not(#download) { background: #102822; }
-.panel input { background: #0a1e19; border-color: #527568; }
+.panel input, .panel select { background: #0a1e19; border-color: #527568; color-scheme: dark; }
 button { background: #a4f7d1; color: #092c21; }
 button:hover:not(:disabled) { background: #ccfae4; }
 .toolbar button:not(#download) { color: var(--ink); }
@@ -182,12 +184,15 @@ const navigation = document.querySelector('#navigation');
 const project = 'https://paycxotvtkzvuglohurz.supabase.co';
 const publicKey = 'sb_publishable_mmssq0fXy2NpgjCpN6IwUQ_atxpR0Zo';
 const names = { aptitude: 'Aptitude', working_style: 'Working Style', disc: 'DISC' };
-const demoQuestions = [
-  ['Aptitude', 'Berapa hasil 12 + 8?', ['18', '20', '22']],
-  ['Working Style', 'Bagaimana Anda biasanya memulai tugas baru?', ['Membuat rencana', 'Langsung mencoba', 'Berdiskusi dengan tim']],
-  ['DISC', 'Apa yang paling menggambarkan cara Anda berdiskusi?', ['Langsung ke inti', 'Mendengarkan dahulu', 'Mengajak semua berbicara']]
-];
+const demoTests = {
+  aptitude: { title: 'Aptitude Test [IQ]', question: 'Berapa hasil 12 + 8?', choices: ['18', '20', '22'] },
+  disc: { title: 'DISC Test', question: 'Apa yang paling menggambarkan cara Anda berdiskusi?', choices: ['Langsung ke inti', 'Mendengarkan dahulu', 'Mengajak semua berbicara'] },
+  working_style: { title: 'Working Style Test [VAK]', question: 'Bagaimana Anda lebih mudah memahami petunjuk baru?', choices: ['Melihat diagram', 'Mendengarkan penjelasan', 'Mencoba sendiri'] }
+};
+const demoSeconds = 60;
 let candidateName = '';
+let selectedTest = 'aptitude';
+let demoTimer;
 let accessToken;
 let results = [];
 
@@ -206,10 +211,12 @@ function home() {
 }
 
 function showDemo() {
-  main.innerHTML = '<section class="panel"><h1>Petunjuk Tes</h1><p>Ini simulasi dengan soal contoh. Nama dan jawaban simulasi tidak dikirim ke HRD.</p><form id="candidate-form"><label>Nama lengkap pelamar<input required maxlength="160" name="candidate_name" autocomplete="name"></label><button>Mulai simulasi</button></form></section>';
+  const options = Object.entries(demoTests).map(([id, test]) => '<option value="' + id + '">' + test.title + '</option>').join('');
+  main.innerHTML = '<section class="panel"><h1>Simulasi Tes Rekrutmen</h1><p>Pilih kategori dan kerjakan satu soal contoh dalam ' + demoSeconds + ' detik. Simulasi berakhir otomatis saat waktu habis. Nama dan jawaban tetap di perangkat ini selama sesi.</p><form id="candidate-form"><label>Kategori tes<select name="assessment">' + options + '</select></label><label>Nama lengkap pelamar<input required maxlength="160" name="candidate_name" autocomplete="name"></label><label class="consent"><input required type="checkbox">Saya siap mengerjakan tes secara mandiri.</label><button>Mulai simulasi</button></form></section>';
   const form = document.querySelector('#candidate-form');
   const nameInput = form.elements.candidate_name;
   nameInput.value = candidateName;
+  form.elements.assessment.value = selectedTest;
   nameInput.addEventListener('input', () => nameInput.setCustomValidity(''));
   form.onsubmit = event => {
     event.preventDefault();
@@ -220,23 +227,40 @@ function showDemo() {
       return;
     }
     candidateName = name;
-    showQuestion(0);
+    selectedTest = form.elements.assessment.value;
+    showQuestion(demoTests[selectedTest]);
   };
 }
 
-function showQuestion(index) {
-  const [section, question, choices] = demoQuestions[index];
-  main.innerHTML = '<section class="panel"><p class="progress">Simulasi · ' + (index + 1) + ' dari ' + demoQuestions.length + '</p><h1>' + section + '</h1><form><fieldset><legend>' + question + '</legend>' +
+function showQuestion({ title, question, choices }) {
+  main.innerHTML = '<section class="panel"><p class="progress">Simulasi · Soal 1 dari 1 · <span role="timer"></span></p><h1>' + title + '</h1><form><fieldset><legend>' + question + '</legend>' +
     choices.map((choice, i) => '<label><input required type="radio" name="answer" value="' + i + '">' + choice + '</label>').join('') +
-    '</fieldset><button>' + (index === demoQuestions.length - 1 ? 'Selesaikan simulasi' : 'Lanjut') + '</button></form></section>';
+    '</fieldset><button>Selesaikan simulasi</button></form></section>';
   const nameLine = document.createElement('p');
   nameLine.textContent = candidateName;
   main.querySelector('h1').after(nameLine);
+  const timer = main.querySelector('[role="timer"]');
+  const deadline = Date.now() + demoSeconds * 1000;
+  function tick() {
+    const secondsLeft = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    timer.textContent = secondsLeft + ' detik tersisa';
+    if (!secondsLeft) finishDemo(true);
+  }
+  tick();
+  demoTimer = setInterval(tick, 250);
   main.querySelector('form').onsubmit = event => {
     event.preventDefault();
-    if (index + 1 < demoQuestions.length) showQuestion(index + 1);
-    else main.innerHTML = '<section class="panel"><h1>Simulasi selesai</h1><button id="home">Kembali ke awal</button></section>', document.querySelector('#home').onclick = home;
+    finishDemo(Date.now() >= deadline);
   };
+}
+
+function finishDemo(expired) {
+  clearInterval(demoTimer);
+  main.innerHTML = '<section class="panel"><h1>Simulasi selesai</h1><p role="status">' +
+    (expired ? 'Waktu simulasi habis.' : 'Soal simulasi telah dijawab.') +
+    '</p><div class="toolbar"><button id="another-test">Pilih kategori tes</button><button id="home">Kembali ke awal</button></div></section>';
+  main.querySelector('#another-test').onclick = showDemo;
+  main.querySelector('#home').onclick = home;
 }
 
 function signIn() {
@@ -255,14 +279,17 @@ function signIn() {
       });
       const userId = account.user?.id;
       if (!userId || !account.access_token) throw new Error('Identitas akun tidak tersedia.');
-      accessToken = account.access_token;
-      const membership = await api('/rest/v1/recruitment_hrd?select=user_id&user_id=eq.' + encodeURIComponent(userId));
+      if (!form.isConnected) return;
+      const membership = await api('/rest/v1/recruitment_hrd?select=user_id&user_id=eq.' + encodeURIComponent(userId), {
+        headers: { Authorization: 'Bearer ' + account.access_token }
+      });
+      if (!form.isConnected) return;
       if (!Array.isArray(membership) || !membership.some(entry => entry.user_id === userId)) {
         throw new Error('Akun ini belum terdaftar sebagai HRD.');
       }
+      accessToken = account.access_token;
       dashboard();
     } catch (error) {
-      accessToken = undefined;
       status.textContent = error.message + ' Periksa akun dan konfigurasi Supabase.';
     } finally {
       button.disabled = false;
@@ -330,6 +357,7 @@ function dashboard() {
 }
 
 function route() {
+  clearInterval(demoTimer);
   const isHrd = location.hash === '#hrd';
   navigation.href = isHrd ? '#pelamar' : '#hrd';
   navigation.textContent = isHrd ? 'Halaman pelamar' : 'Masuk HRD';
