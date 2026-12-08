@@ -83,16 +83,25 @@ body.dark { background: var(--bg); }
 .token-card .err:empty { display: none; }
 .token-help { margin-top: 12px; color: var(--muted); font-size: .85rem; }
 
-.home-visual { position: relative; margin: 0; aspect-ratio: 1 / 1; display: grid; place-items: center; }
-.band { position: absolute; width: 62%; aspect-ratio: 1; transform: rotate(45deg); border-radius: 18px; }
-.band-green { background: var(--logo-green); top: 4%; left: 19%; }
-.band-sky { background: var(--logo-sky); bottom: 4%; left: 19%; width: 62%; clip-path: polygon(0 100%, 100% 0, 100% 100%); opacity: .95; }
-.chip-lime { position: absolute; width: 16%; aspect-ratio: 1; background: var(--logo-lime); border-radius: 10px; }
-.chip-lime.l1 { top: 18%; right: 4%; }
-.chip-lime.l2 { bottom: 18%; left: 4%; }
-.home-visual img { position: relative; width: 92%; border-radius: 18px; border: 6px solid #fff; box-shadow: 0 30px 60px -20px #0e2a2066; aspect-ratio: 16 / 10; object-fit: cover; object-position: 72% center; }
-
-.home-steps { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: clamp(40px, 6vw, 72px); padding-top: 32px; border-top: 1px solid var(--line); }
+.home-visual { position: relative; margin: 0; display: grid; place-items: center; }
+.arch-svg { width: min(100%, 470px); height: auto; filter: drop-shadow(0 30px 40px #0b4a3333); }
+.home { position: relative; isolation: isolate; }
+.home::before { content: ""; position: absolute; z-index: -1; inset: -40px -200px auto; height: 640px; pointer-events: none; opacity: .5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23c9a24a' stroke-width='.7' opacity='.45'%3E%3Cg transform='translate(36 36)'%3E%3Crect x='-15' y='-15' width='30' height='30'/%3E%3Crect x='-15' y='-15' width='30' height='30' transform='rotate(45)'/%3E%3C/g%3E%3Cpath d='M0 0L15 15M72 0L57 15M0 72L15 57M72 72L57 57M36 0V8M36 72V64M0 36H8M72 36H64'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image: radial-gradient(ellipse at 75% 40%, #000 0%, transparent 65%); mask-image: radial-gradient(ellipse at 75% 40%, #000 0%, transparent 65%); }
+.basmalah { font-family: "Amiri", serif; font-size: clamp(1.3rem, 2.4vw, 1.7rem); color: #a77b2c; margin-bottom: 14px; text-align: left; direction: rtl; unicode-bidi: plaintext; }
+.home h1 { font-family: "Marcellus", "Plus Jakarta Sans", serif; font-weight: 400; letter-spacing: -.01em; color: #0b4a33; }
+.home-sub { color: #a77b2c; }
+.token-card { position: relative; border-top: 3px solid #c9a24a; }
+.ornament-rule { display: flex; align-items: center; gap: 16px; margin-top: clamp(36px, 5vw, 60px); color: #b8893a; }
+.ornament-rule span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #d9b66a); }
+.ornament-rule span:last-child { background: linear-gradient(90deg, #d9b66a, transparent); }
+.star8 { fill: none; stroke: currentColor; stroke-width: 1.6; flex: none; }
+.star8 circle { fill: currentColor; stroke: none; }
+.timeline .dot { background: #fbf6ea; color: #8a6420; box-shadow: inset 0 0 0 1.5px #d9b66a; }
+.timeline li::after { background: repeating-linear-gradient(90deg, #e2c98f 0 6px, transparent 6px 11px); }
+.tips { border-color: #ecdcb5; }
+.home-steps { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 24px; }
 .home-steps h2 { font-size: 1.1rem; }
 .timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); counter-reset: step; }
 .timeline li { position: relative; padding: 0 20px 0 0; counter-increment: step; }
@@ -295,7 +304,8 @@ body.dark { background: var(--bg); }
 
 @media (max-width: 900px) {
   .home-in { grid-template-columns: 1fr; }
-  .home-visual { max-width: 440px; width: 100%; margin: 0 auto; aspect-ratio: 1.2 / 1; }
+  .home-visual { max-width: 400px; width: 100%; margin: 0 auto; }
+  .timeline li::after { background: repeating-linear-gradient(180deg, #e2c98f 0 6px, transparent 6px 11px) !important; }
   .timeline, .tips { grid-template-columns: 1fr; }
   .timeline { gap: 16px; }
   .timeline li { display: grid; grid-template-columns: 32px 1fr; column-gap: 14px; padding: 0; }

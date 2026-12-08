@@ -1,6 +1,6 @@
-import { candidateApi, ApiError } from './api.js?v=20261208d';
-import { bank, modules } from '../soal/questions.js?v=20261208d';
-import { app, topbarSlot, esc, initials, toast, dialog, confirmDialog, setDark, formatToken, $, $$ } from './ui.js?v=20261208d';
+import { candidateApi, ApiError } from './api.js?v=20261208e';
+import { bank, modules } from '../soal/questions.js?v=20261208e';
+import { app, topbarSlot, esc, initials, toast, dialog, confirmDialog, setDark, formatToken, $, $$ } from './ui.js?v=20261208e';
 
 const TOKEN_KEY = 'cq-token';
 const getToken = () => localStorage.getItem(TOKEN_KEY);
@@ -26,6 +26,7 @@ export function renderHome() {
   <section class="home">
     <div class="home-in">
       <div class="home-copy">
+        <p class="basmalah" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
         <h1>Tes Rekrutmen</h1>
         <p class="home-sub">Salam Cahaya Qur'an Depok</p>
         <p class="lead">Selamat datang, calon pengajar dan staf. Masukkan token dari HRD untuk mulai mengerjakan tes seleksi.</p>
@@ -39,12 +40,9 @@ export function renderHome() {
           <p class="token-help">Belum punya token? Hubungi HRD yayasan.</p>
         </form>
       </div>
-      <figure class="home-visual" aria-hidden="true">
-        <span class="band band-green"></span><span class="band band-sky"></span>
-        <span class="chip-lime l1"></span><span class="chip-lime l2"></span>
-        <img src="kampus.jpg" alt="">
-      </figure>
+      <figure class="home-visual" aria-hidden="true">${archArt()}</figure>
     </div>
+    <div class="ornament-rule" aria-hidden="true"><span></span>${star(18)}<span></span></div>
     <div class="home-steps">
       <h2>Urutan tes</h2>
       <ol class="timeline">
@@ -78,6 +76,32 @@ export function renderHome() {
       err.textContent = error.message;
     } finally { btn.disabled = false; }
   });
+}
+
+
+function star(size = 24, cls = '') {
+  return `<svg class="star8 ${cls}" width="${size}" height="${size}" viewBox="-12 -12 24 24"><rect x="-7" y="-7" width="14" height="14"/><rect x="-7" y="-7" width="14" height="14" transform="rotate(45)"/><circle r="2.4"/></svg>`;
+}
+
+function archArt() {
+  // Lengkung mihrab: bingkai emas ganda, isi foto kampus, medali bintang di puncak.
+  const arch = (i) => `M${40 + i},460 V${205 + i * .4} C${40 + i},${118 + i * .6} ${118 + i * .5},${62 + i * .8} 250,${18 + i} C${382 - i * .5},${62 + i * .8} ${460 - i},${118 + i * .6} ${460 - i},${205 + i * .4} V460 Z`;
+  return `<svg viewBox="0 0 500 470" class="arch-svg">
+    <defs>
+      <clipPath id="arch-clip"><path d="${arch(22)}"/></clipPath>
+      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8cd8a"/><stop offset=".5" stop-color="#b8893a"/><stop offset="1" stop-color="#d9b66a"/></linearGradient>
+      <pattern id="khatam" width="36" height="36" patternUnits="userSpaceOnUse"><g fill="none" stroke="#d9b66a" stroke-width=".8" opacity=".55" transform="translate(18 18)"><rect x="-9" y="-9" width="18" height="18"/><rect x="-9" y="-9" width="18" height="18" transform="rotate(45)"/></g></pattern>
+    </defs>
+    <path d="${arch(0)}" fill="#0b4a33"/>
+    <path d="${arch(0)}" fill="url(#khatam)"/>
+    <image href="kampus.jpg" x="-860" y="-10" width="1440" height="480" clip-path="url(#arch-clip)" preserveAspectRatio="xMidYMid slice"/>
+    <path d="${arch(0)}" fill="none" stroke="url(#gold)" stroke-width="5"/>
+    <path d="${arch(12)}" fill="none" stroke="url(#gold)" stroke-width="1.5"/>
+    <path d="${arch(22)}" fill="none" stroke="url(#gold)" stroke-width="3"/>
+    <line x1="22" y1="461" x2="478" y2="461" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+    <g transform="translate(250 22)"><circle r="19" fill="#fffdf6" stroke="url(#gold)" stroke-width="3"/>
+      <g fill="none" stroke="url(#gold)" stroke-width="2"><rect x="-9" y="-9" width="18" height="18"/><rect x="-9" y="-9" width="18" height="18" transform="rotate(45)"/></g><circle r="3" fill="#b8893a"/></g>
+  </svg>`;
 }
 
 /* ---------------- Lobi pelamar ---------------- */
