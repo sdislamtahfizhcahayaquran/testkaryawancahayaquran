@@ -1,8 +1,8 @@
-import { hrd, HRD_ID } from './api.js?v=20261208g';
-import { modules, aptitude, workingStyle, disc } from '../soal/questions.js?v=20261208g';
-import { scoreAll, VAK_LABEL, VAK_DESC, DISC_LABEL, DISC_DESC, DISC_COLOR, DEFAULT_IQ_CATEGORIES } from './scoring.js?v=20261208g';
-import { buildKeyWorkbook, parseKeyWorkbook } from './keys.js?v=20261208g';
-import { app, topbarSlot, esc, toast, dialog, confirmDialog, fmtDate, fmtDuration, formatToken, setDark, initials, $, $$ } from './ui.js?v=20261208g';
+import { hrd, HRD_ID } from './api.js?v=20261208h';
+import { modules, aptitude, workingStyle, disc } from '../soal/questions.js?v=20261208h';
+import { scoreAll, VAK_LABEL, VAK_DESC, DISC_LABEL, DISC_DESC, DISC_COLOR, DEFAULT_IQ_CATEGORIES } from './scoring.js?v=20261208h';
+import { buildKeyWorkbook, parseKeyWorkbook } from './keys.js?v=20261208h';
+import { app, topbarSlot, esc, toast, dialog, confirmDialog, fmtDate, fmtDuration, formatToken, setDark, initials, $, $$ } from './ui.js?v=20261208h';
 
 const DECISIONS = { '': 'Belum diputuskan', lolos: 'Lolos', dipertimbangkan: 'Dipertimbangkan', tidak_lolos: 'Tidak lolos' };
 const DECISION_BADGE = { '': 'gray', lolos: 'green', dipertimbangkan: 'yellow', tidak_lolos: 'red' };
@@ -529,27 +529,23 @@ function exportExcel(rows) {
   rekap['!autofilter'] = { ref: rekap['!ref'] };
   utils.book_append_sheet(wb, rekap, 'Rekap');
 
-  // Matriks jawaban: satu baris per pelamar, kolom = nomor soal, huruf kapital.
-  const matrix = (title, moduleId, count, keyRow) => {
-    const aoa = [['Nama', 'Token', ...Array.from({ length: count }, (_, i) => i + 1)]];
-    if (keyRow) aoa.push(['KUNCI', '', ...Array.from({ length: count }, (_, i) => UP(keyRow[i + 1]))]);
-    rows.forEach(r => {
-      const a = r.atts.find(x => x.module === moduleId)?.answers ?? {};
-      aoa.push([r.c.full_name, formatToken(r.c.token), ...Array.from({ length: count }, (_, i) => UP(a[i + 1]))]);
-    });
+  // Jawaban ke bawah: baris = nomor soal, kolom = pelamar, isi = huruf kapital.
+  const done = rows.filter(r => r.atts.length);
+  const ansOf = (r, m) => r.atts.find(x => x.module === m)?.answers ?? {};
+  const vertical = (title, moduleId, count, keyRow) => {
+    const aoa = [['No', ...(keyRow ? ['Kunci'] : []), ...done.map(r => r.c.full_name)]];
+    for (let n = 1; n <= count; n++) aoa.push([n, ...(keyRow ? [UP(keyRow[n])] : []), ...done.map(r => UP(ansOf(r, moduleId)[n]))]);
     const sheet = utils.aoa_to_sheet(aoa);
-    sheet['!cols'] = [{ wch: 28 }, { wch: 11 }, ...Array.from({ length: count }, () => ({ wch: 4 }))];
+    sheet['!cols'] = [{ wch: 6 }, ...(keyRow ? [{ wch: 7 }] : []), ...done.map(r => ({ wch: Math.max(10, r.c.full_name.length + 2) }))];
+    sheet['!freeze'] = { xSplit: 1, ySplit: 1 };
     utils.book_append_sheet(wb, sheet, title);
   };
-  matrix('Jawaban IQ', 'aptitude', aptitude.length, data.keys.aptitude && Object.keys(data.keys.aptitude).length ? data.keys.aptitude : null);
-  matrix('Jawaban VAK', 'working_style', workingStyle.length);
-  const discAoa = [['Nama', 'Token', ...disc.flatMap((_, i) => [`${i + 1} Mirip`, `${i + 1} Tdk Mirip`])]];
-  rows.forEach(r => {
-    const a = r.atts.find(x => x.module === 'disc')?.answers ?? {};
-    discAoa.push([r.c.full_name, formatToken(r.c.token), ...disc.flatMap((_, i) => [UP(a[i + 1]?.m), UP(a[i + 1]?.l)])]);
-  });
+  vertical('Jawaban IQ', 'aptitude', aptitude.length, data.keys.aptitude && Object.keys(data.keys.aptitude).length ? data.keys.aptitude : null);
+  vertical('Jawaban VAK', 'working_style', workingStyle.length);
+  const discAoa = [['No', ...done.flatMap(r => [`${r.c.full_name} (Mirip)`, `${r.c.full_name} (Tidak Mirip)`])]];
+  for (let n = 1; n <= disc.length; n++) discAoa.push([n, ...done.flatMap(r => [UP(ansOf(r, 'disc')[n]?.m), UP(ansOf(r, 'disc')[n]?.l)])]);
   const dws = utils.aoa_to_sheet(discAoa);
-  dws['!cols'] = [{ wch: 28 }, { wch: 11 }, ...disc.flatMap(() => [{ wch: 8 }, { wch: 11 }])];
+  dws['!cols'] = [{ wch: 6 }, ...done.flatMap(r => [{ wch: Math.max(12, r.c.full_name.length + 9) }, { wch: Math.max(14, r.c.full_name.length + 15) }])];
   utils.book_append_sheet(wb, dws, 'Jawaban DISC');
 
   // Lembar jawaban per pelamar (format No | Jawaban).

@@ -1,6 +1,6 @@
-import { candidateApi, ApiError } from './api.js?v=20261208g';
-import { bank, modules } from '../soal/questions.js?v=20261208g';
-import { app, topbarSlot, esc, initials, toast, dialog, confirmDialog, setDark, formatToken, $, $$ } from './ui.js?v=20261208g';
+import { candidateApi, ApiError } from './api.js?v=20261208h';
+import { bank, modules } from '../soal/questions.js?v=20261208h';
+import { app, topbarSlot, esc, initials, toast, dialog, confirmDialog, setDark, formatToken, $, $$ } from './ui.js?v=20261208h';
 
 const TOKEN_KEY = 'cq-token';
 const getToken = () => localStorage.getItem(TOKEN_KEY);
