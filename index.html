@@ -4,13 +4,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tes Rekrutmen · Salam Cahaya Qur’an Depok</title>
 <style>
-:root{color-scheme:light;--ink:#17382e;--paper:#faf8f2;--line:#d9e0d6;--accent:#15523c;--muted:#4b665a}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}header{border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:18px}header strong{font-size:1rem}.wrap{width:min(1080px,calc(100% - 36px));margin:auto}main{padding-block:clamp(40px,8vw,100px)}h1{font:500 clamp(2.65rem,6vw,5rem)/1 Georgia,serif;letter-spacing:-.045em;margin:0 0 24px}p{color:var(--muted)}a{color:var(--accent);text-underline-offset:4px}.grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,6vw,72px)}ol{padding:24px 30px 24px 54px;background:#eef1e8;border-radius:14px;margin:0}li{padding:14px 8px}li+li{border-top:1px solid var(--line)}button{border:0;border-radius:8px;background:var(--accent);color:white;padding:12px 18px;font:inherit;font-weight:650;cursor:pointer}button:disabled{opacity:.55;cursor:wait}input{font:inherit;color:inherit;padding:10px;border:1px solid #80998a;border-radius:7px;background:#fff;width:100%}label{display:block;margin:14px 0}label input{display:block;margin-top:4px}form{max-width:400px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.scroll{overflow:auto;margin-top:22px}table{border-collapse:collapse;width:100%;text-align:left;background:#fff}th,td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eef1e8}fieldset{border:1px solid var(--line);padding:12px 18px;margin-bottom:20px}fieldset label{display:flex;align-items:center;gap:10px}fieldset input{width:auto;margin:0}.status{min-height:1.6em}@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{width:calc(100% - 32px)}}
-.brand{display:flex;align-items:center;gap:12px}.brand img{width:46px;height:46px;object-fit:contain}.brand img[hidden]{display:none}
-header{background:#fff}header a{padding:6px 13px;border:1px solid var(--line);border-radius:20px;text-decoration:none;white-space:nowrap;font-size:.88rem}
-.grid{align-items:stretch;gap:20px}.intro{padding:clamp(24px,5vw,56px);border-radius:22px;background:#e9f0e8}.intro h1{font-size:clamp(2.5rem,5vw,4.2rem)}
-.stages{display:grid;align-content:center;background:white;border:1px solid var(--line);border-radius:22px;padding:22px 28px}.stages h2{margin:0;font-size:.9rem}
-.stages ol{list-style:none;counter-reset:stage;background:none;margin:0;padding:0}.stages li{counter-increment:stage;display:flex;align-items:center;gap:12px;padding:12px 0;font-weight:550}.stages li::before{content:counter(stage,decimal-leading-zero);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#e9f0e8;font-size:.75rem}
-:focus-visible{outline:2px solid #236f8a;outline-offset:3px}
+:root {
+  color-scheme: light;
+  --ink: #172b26;
+  --muted: #51645d;
+  --paper: #f5f6f1;
+  --line: #dce5df;
+  --green: #123e32;
+  --mint: #d9efdf;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 system-ui, sans-serif; }
+.wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+header { background: #fff; border-bottom: 1px solid var(--line); }
+header .wrap, .brand { display: flex; align-items: center; gap: 14px; }
+header .wrap { min-height: 78px; justify-content: space-between; }
+.brand { line-height: 1.25; font-size: .98rem; letter-spacing: -.025em; }
+.brand img { width: 46px; height: 46px; object-fit: contain; }
+.brand img[hidden] { display: none; }
+header a { flex: none; padding: 9px 14px; border: 1px solid var(--line); border-radius: 8px; color: var(--green); text-decoration: none; font-size: .86rem; font-weight: 650; }
+main { padding-block: clamp(34px, 6vw, 78px); }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(2rem, 4.2vw, 3.5rem); font-weight: 690; line-height: 1.05; letter-spacing: -.055em; text-wrap: balance; }
+p { color: var(--muted); }
+.grid { display: grid; grid-template-columns: 1.15fr 1fr; align-items: stretch; gap: 22px; }
+.intro { position: relative; isolation: isolate; overflow: hidden; display: grid; justify-items: start; align-content: center; min-height: 390px; padding: clamp(30px, 5vw, 64px); border-radius: 22px; background: var(--green); color: #fff; }
+.intro::after { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 100% 0%, #3e7662 0%, transparent 62%); }
+.intro h1 { font-size: clamp(2.85rem, 6vw, 5.4rem); letter-spacing: -.065em; }
+.intro p { color: #e0eee6; max-width: 30ch; margin: 18px 0 32px; }
+.stages { padding: clamp(22px, 3vw, 36px); border: 1px solid var(--line); border-radius: 22px; background: white; }
+.stages h2 { font-size: 1.22rem; letter-spacing: -.025em; margin-bottom: 10px; }
+.stages ol { list-style: none; counter-reset: stage; padding: 0; margin: 0; }
+.stages li { counter-increment: stage; display: grid; grid-template-columns: 38px 1fr; gap: 14px; align-items: center; padding-block: 17px; }
+.stages li + li { border-top: 1px solid var(--line); }
+.stages li::before { content: counter(stage, decimal-leading-zero); display: grid; place-items: center; height: 38px; border-radius: 10px; background: #eaf2eb; color: var(--green); font-size: .78rem; font-weight: 700; }
+.stages strong { display: block; font-weight: 660; }
+.stages small { display: block; color: var(--muted); margin-top: 2px; font-size: .85rem; }
+button { min-height: 44px; border: 0; border-radius: 9px; background: var(--green); color: white; padding: 10px 17px; cursor: pointer; font: inherit; font-weight: 650; }
+button:hover:not(:disabled) { background: #205846; }
+button:disabled { opacity: .52; cursor: default; }
+.intro button { background: var(--mint); color: var(--green); }
+.intro button:hover { background: #fff; }
+:focus-visible { outline: 3px solid #297369; outline-offset: 3px; }
+.panel { max-width: 650px; margin-inline: auto; background: white; border: 1px solid var(--line); border-radius: 22px; padding: clamp(22px, 5vw, 48px); }
+.panel h1 + p { margin: 16px 0 24px; }
+.panel h1 + button { margin-top: 24px; }
+input { font: inherit; color: inherit; padding: 11px; border: 1px solid #91a69b; border-radius: 9px; background: #fff; width: 100%; }
+label { display: block; margin: 15px 0; font-size: .93rem; font-weight: 600; }
+label input { display: block; margin-top: 5px; }
+fieldset { border: 0; padding: 0; margin: 22px 0; min-width: 0; }
+legend { font-size: 1.12rem; font-weight: 650; }
+fieldset label { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+fieldset label:has(input:checked) { border-color: #3d735d; background: #edf6ee; }
+fieldset input { width: auto; margin: 0; accent-color: var(--green); }
+.progress { margin-bottom: 15px; font-variant-numeric: tabular-nums; font-size: .9rem; font-weight: 650; }
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 22px 0 12px; }
+.toolbar button:not(#download) { border: 1px solid var(--line); background: white; color: var(--green); }
+.scroll { overflow: auto; margin-top: 14px; border: 1px solid var(--line); border-radius: 14px; }
+table { border-collapse: collapse; width: 100%; text-align: left; background: #fff; }
+th, td { padding: 13px 16px; vertical-align: top; }
+tbody tr + tr { border-top: 1px solid var(--line); }
+th { background: #eaf1ec; color: var(--green); white-space: nowrap; }
+.status { min-height: 1.6em; margin-top: 12px; font-size: .88rem; }
+@media (max-width: 690px) {
+  .wrap { width: calc(100% - 32px); }
+  header .wrap { min-height: 68px; }
+  .brand img { width: 34px; height: 34px; }
+  .grid { grid-template-columns: 1fr; gap: 14px; }
+  .intro { min-height: 275px; }
+}
 </style>
 <header><div class="wrap"><div class="brand"><img src="yayasan.png" alt="Logo yayasan" onerror="if (!this.dataset.fallback) { this.dataset.fallback = 1; this.src = 'yayasan.jpg'; } else { this.hidden = true; }"><strong>Salam Cahaya Qur'an Depok</strong></div><a id="navigation" href="#hrd">Masuk HRD</a></div></header>
 <main class="wrap" id="main"></main>
@@ -38,29 +100,29 @@ async function api(path, options = {}) {
 }
 
 function home() {
-  main.innerHTML = '<div class="grid"><section class="intro"><h1>Tes Rekrutmen</h1><p>Baca petunjuk sebelum memulai tes.</p><button id="instructions">Lihat petunjuk</button></section><section class="stages"><h2>Tahapan tes</h2><ol><li>Aptitude</li><li>Working Style</li><li>DISC</li></ol></section></div>';
+  main.innerHTML = '<div class="grid"><section class="intro"><h1>Tes Rekrutmen</h1><p>Baca petunjuk sebelum memulai tes.</p><button id="instructions">Lihat petunjuk</button></section><section class="stages"><h2>Tahapan tes</h2><ol><li><div><strong>Aptitude</strong><small>Penalaran dan pemecahan masalah</small></div></li><li><div><strong>Working Style</strong><small>Kebiasaan dan cara bekerja</small></div></li><li><div><strong>DISC</strong><small>Preferensi perilaku dan komunikasi</small></div></li></ol></section></div>';
   document.querySelector('#instructions').onclick = showDemo;
 }
 
 function showDemo() {
-  main.innerHTML = '<h1>Petunjuk Tes</h1><p>Ini simulasi dengan soal contoh. Jawaban simulasi tidak dikirim ke HRD.</p><button id="start">Coba simulasi</button>';
+  main.innerHTML = '<section class="panel"><h1>Petunjuk Tes</h1><p>Ini simulasi dengan soal contoh. Jawaban simulasi tidak dikirim ke HRD.</p><button id="start">Coba simulasi</button></section>';
   document.querySelector('#start').onclick = () => showQuestion(0);
 }
 
 function showQuestion(index) {
   const [section, question, choices] = demoQuestions[index];
-  main.innerHTML = '<p>Simulasi · ' + (index + 1) + ' dari ' + demoQuestions.length + '</p><h1>' + section + '</h1><form><fieldset><legend>' + question + '</legend>' +
+  main.innerHTML = '<section class="panel"><p class="progress">Simulasi · ' + (index + 1) + ' dari ' + demoQuestions.length + '</p><h1>' + section + '</h1><form><fieldset><legend>' + question + '</legend>' +
     choices.map((choice, i) => '<label><input required type="radio" name="answer" value="' + i + '">' + choice + '</label>').join('') +
-    '</fieldset><button>' + (index === demoQuestions.length - 1 ? 'Selesaikan simulasi' : 'Lanjut') + '</button></form>';
+    '</fieldset><button>' + (index === demoQuestions.length - 1 ? 'Selesaikan simulasi' : 'Lanjut') + '</button></form></section>';
   main.querySelector('form').onsubmit = event => {
     event.preventDefault();
     if (index + 1 < demoQuestions.length) showQuestion(index + 1);
-    else main.innerHTML = '<h1>Simulasi selesai</h1><button id="home">Kembali ke awal</button>', document.querySelector('#home').onclick = home;
+    else main.innerHTML = '<section class="panel"><h1>Simulasi selesai</h1><button id="home">Kembali ke awal</button></section>', document.querySelector('#home').onclick = home;
   };
 }
 
 function signIn() {
-  main.innerHTML = '<h1>Masuk HRD</h1><form><label>Email<input required type="email" name="email" autocomplete="username"></label><label>Kata sandi<input required type="password" name="password" autocomplete="current-password"></label><button>Masuk</button><p class="status" role="status"></p></form>';
+  main.innerHTML = '<section class="panel"><h1>Masuk HRD</h1><form><label>Email<input required type="email" name="email" autocomplete="username"></label><label>Kata sandi<input required type="password" name="password" autocomplete="current-password"></label><button>Masuk</button><p class="status" role="status"></p></form></section>';
   const form = main.querySelector('form');
   form.onsubmit = async event => {
     event.preventDefault();
