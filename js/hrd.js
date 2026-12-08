@@ -1,8 +1,8 @@
-import { hrd, HRD_ID } from './api.js';
-import { modules, aptitude, workingStyle, disc } from '../soal/questions.js';
-import { scoreAll, VAK_LABEL, VAK_DESC, DISC_LABEL, DISC_DESC, DISC_COLOR, DEFAULT_IQ_CATEGORIES } from './scoring.js';
-import { buildKeyWorkbook, parseKeyWorkbook } from './keys.js';
-import { app, topbarSlot, esc, toast, dialog, confirmDialog, fmtDate, fmtDuration, formatToken, setDark, initials, $, $$ } from './ui.js';
+import { hrd, HRD_ID } from './api.js?v=20261208c';
+import { modules, aptitude, workingStyle, disc } from '../soal/questions.js?v=20261208c';
+import { scoreAll, VAK_LABEL, VAK_DESC, DISC_LABEL, DISC_DESC, DISC_COLOR, DEFAULT_IQ_CATEGORIES } from './scoring.js?v=20261208c';
+import { buildKeyWorkbook, parseKeyWorkbook } from './keys.js?v=20261208c';
+import { app, topbarSlot, esc, toast, dialog, confirmDialog, fmtDate, fmtDuration, formatToken, setDark, initials, $, $$ } from './ui.js?v=20261208c';
 
 const DECISIONS = { '': 'Belum diputuskan', lolos: 'Lolos', dipertimbangkan: 'Dipertimbangkan', tidak_lolos: 'Tidak lolos' };
 const DECISION_BADGE = { '': 'gray', lolos: 'green', dipertimbangkan: 'yellow', tidak_lolos: 'red' };

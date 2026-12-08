@@ -1,6 +1,6 @@
-import { candidateApi, ApiError } from './api.js';
-import { bank, modules } from '../soal/questions.js';
-import { app, topbarSlot, esc, initials, toast, dialog, confirmDialog, setDark, formatToken, $, $$ } from './ui.js';
+import { candidateApi, ApiError } from './api.js?v=20261208c';
+import { bank, modules } from '../soal/questions.js?v=20261208c';
+import { app, topbarSlot, esc, initials, toast, dialog, confirmDialog, setDark, formatToken, $, $$ } from './ui.js?v=20261208c';
 
 const TOKEN_KEY = 'cq-token';
 const getToken = () => localStorage.getItem(TOKEN_KEY);
@@ -24,24 +24,27 @@ export function renderHome() {
   const saved = getToken();
   app.innerHTML = `
   <section class="hero">
+    <img class="hero-bg" src="kampus.jpg" alt="">
     <div class="hero-in">
-      <div>
-        <h1>Tes Rekrutmen <span>Cahaya Qur'an</span></h1>
-        <p class="lead">Portal seleksi calon pegawai Salam Cahaya Qur'an Depok. Masukkan token dari HRD untuk memulai.</p>
-        <form class="token-card" id="token-form" novalidate>
-          <label for="token">Token tes</label>
-          <div class="token-row">
-            <input id="token" name="token" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="Contoh: AB12-CD34" value="${esc(saved ? formatToken(saved) : '')}" required>
-            <button class="btn btn-teal" id="go">Mulai Tes →</button>
-          </div>
-          <p class="err" id="token-err" role="alert"></p>
-        </form>
-        <ul class="mod-list">
-          ${modules.map(m => `<li><b>${esc(m.title)}</b><span>${m.count} ${m.unit} · ${m.minutes} menit</span></li>`).join('')}
-        </ul>
-        <p class="hint">Total ± 60 menit, dikerjakan berurutan. Siapkan tempat tenang dan internet stabil. Jawaban tersimpan otomatis.</p>
-      </div>
-      <figure class="campus"><img src="kampus.jpg" alt="Kampus Salam Cahaya Qur'an Depok"><figcaption>Kampus Salam Cahaya Qur'an Depok</figcaption></figure>
+      <p class="eyebrow-dark"><span></span>Yayasan Islam Cahaya Qur'an</p>
+      <h1>Tes Rekrutmen<br><em>Cahaya Qur'an</em></h1>
+      <p class="lead">Portal seleksi calon pegawai Salam Cahaya Qur'an Depok. Masukkan token yang Anda terima dari HRD untuk memulai.</p>
+      <form class="token-card" id="token-form" novalidate>
+        <label for="token">Token tes</label>
+        <div class="token-row">
+          <input id="token" name="token" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="XXXX-XXXX" value="${esc(saved ? formatToken(saved) : '')}" required>
+          <button class="btn btn-mint" id="go">Mulai Tes <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="err" id="token-err" role="alert"></p>
+      </form>
+      <ol class="mod-steps">
+        ${modules.map((m, i) => `<li><span class="n">${i + 1}</span><div><b>${esc(m.title.replace(/ Test| \[.*\]/g, ''))} <small>${esc(m.short)}</small></b><span>${m.count} ${m.unit === 'kotak' ? 'kotak' : 'soal'} · ${m.minutes} menit</span></div></li>`).join('')}
+      </ol>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Total ± 60 menit</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg> Tersimpan otomatis</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Hasil hanya untuk HRD</li>
+      </ul>
     </div>
   </section>`;
   const form = $('#token-form');
