@@ -7,11 +7,8 @@ function route() {
   document.getElementById('foot-note').textContent = 'Jawaban tersimpan otomatis selama tes.';
   if (hash.startsWith('#hrd')) { leaveExam(); renderHrd(hash); }
   else if (hash === '#tes') renderLobby();
-  else if (hash === '#modul' || hash === '#cara') {
-    if (!document.getElementById('token-form')) renderHome();
-    document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
-  } else renderHome();
-  if (!['#modul', '#cara'].includes(hash)) window.scrollTo(0, 0);
+  else renderHome();
+  window.scrollTo(0, 0);
 }
 
 addEventListener('hashchange', route);

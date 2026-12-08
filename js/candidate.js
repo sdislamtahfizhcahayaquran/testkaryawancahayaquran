@@ -20,43 +20,28 @@ export function leaveExam() {
 export function renderHome() {
   leaveExam();
   setDark(true);
-  topbarSlot.innerHTML = `
-    <nav class="nav-links"><a href="#" class="on">Beranda</a><a href="#modul">Modul Tes</a><a href="#cara">Cara Kerja</a></nav>
-    <a class="btn-ghost-dark" href="#hrd">Masuk HRD</a>`;
+  topbarSlot.innerHTML = '<a class="btn-ghost-dark" href="#hrd">Masuk HRD</a>';
   const saved = getToken();
   app.innerHTML = `
   <section class="hero">
     <div class="hero-in">
       <div>
-        <span class="pill">◎ Yayasan Islam Cahaya Qur'an · Tes Rekrutmen Online</span>
-        <h1>Tes Seleksi Calon Karyawan &amp; Guru</h1>
-        <p class="lead">Kerjakan tes kemampuan kognitif, gaya kerja, dan karakter secara online. Siapkan waktu sekitar 60 menit tanpa gangguan.</p>
-        <div class="chips"><span class="chip c1">60 Soal · Aptitude Test [IQ]</span><span class="chip c2">30 Soal · Working Style [VAK]</span><span class="chip c3">24 Kotak · Attitude Test [DISC]</span></div>
+        <h1>Tes Rekrutmen <span>Cahaya Qur'an</span></h1>
+        <p class="lead">Portal seleksi calon pegawai Salam Cahaya Qur'an Depok. Masukkan token dari HRD untuk memulai.</p>
         <form class="token-card" id="token-form" novalidate>
-          <label for="token">Siap memulai tes? Masukkan token dari HRD:</label>
+          <label for="token">Token tes</label>
           <div class="token-row">
-            <input id="token" name="token" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="Contoh: AB12-CD34" value="${esc(saved ? formatToken(saved) : '')}" required>
+            <input id="token" name="token" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="Contoh: AB12-CD34" value="${esc(saved ? formatToken(saved) : '')}" required>
             <button class="btn btn-teal" id="go">Mulai Tes →</button>
           </div>
           <p class="err" id="token-err" role="alert"></p>
-          <p class="hint">Total waktu 60 menit · Siapkan tempat tenang dan koneksi internet stabil · Jawaban tersimpan otomatis</p>
         </form>
+        <ul class="mod-list">
+          ${modules.map(m => `<li><b>${esc(m.title)}</b><span>${m.count} ${m.unit} · ${m.minutes} menit</span></li>`).join('')}
+        </ul>
+        <p class="hint">Total ± 60 menit, dikerjakan berurutan. Siapkan tempat tenang dan internet stabil. Jawaban tersimpan otomatis.</p>
       </div>
-      <div class="hero-art" aria-hidden="true">${heroArt()}</div>
-    </div>
-  </section>
-  <section class="mods" id="modul">
-    <h2>3 Modul Tes dalam Seleksi Yayasan Islam Cahaya Qur'an</h2>
-    <div class="mods-grid">
-      <div class="mod-card m1"><div class="ico">IQ</div><div><h3>Aptitude Test [IQ]</h3><div class="meta">60 soal · 30 menit</div><p>Mengukur logika visual, pola angka, penalaran spasial, analogi kata, dan pemecahan masalah.</p></div></div>
-      <div class="mod-card m2"><div class="ico">VAK</div><div><h3>Working Style Test [VAK]</h3><div class="meta">30 pertanyaan · 15 menit</div><p>Mengenali gaya kerja dan belajar yang paling dominan: Visual, Auditory, atau Kinesthetic.</p></div></div>
-      <div class="mod-card m3"><div class="ico">DISC</div><div><h3>Attitude Test [DISC]</h3><div class="meta">24 kotak pilihan · 15 menit</div><p>Memetakan karakter dalam lingkungan kerja: Dominance, Influence, Steadiness, Compliance.</p></div></div>
-    </div>
-    <h2 id="cara" style="margin-top:44px">Cara Kerja</h2>
-    <div class="mods-grid">
-      <div class="mod-card m1"><div class="ico">1</div><div><h3>Terima token</h3><p>HRD memberikan token unik 8 karakter untuk setiap pelamar. Token hanya untuk Anda.</p></div></div>
-      <div class="mod-card m2"><div class="ico">2</div><div><h3>Kerjakan berurutan</h3><p>IQ → VAK → DISC. Waktu tiap tes berjalan sejak Anda menekan “Mulai” dan tidak bisa dihentikan.</p></div></div>
-      <div class="mod-card m3"><div class="ico">3</div><div><h3>Selesai</h3><p>Hasil langsung diterima HRD. Hasil tes tidak ditampilkan kepada pelamar.</p></div></div>
+      <figure class="campus"><img src="kampus.jpg" alt="Kampus Salam Cahaya Qur'an Depok"><figcaption>Kampus Salam Cahaya Qur'an Depok</figcaption></figure>
     </div>
   </section>`;
   const form = $('#token-form');
@@ -80,30 +65,6 @@ export function renderHome() {
       err.textContent = error.message;
     } finally { btn.disabled = false; }
   });
-}
-
-function heroArt() {
-  const shape = i => [
-    '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="#173554" stroke-width="2.5"/><path d="M20 8 31 27H9Z" fill="none" stroke="#173554" stroke-width="2.5"/></svg>',
-    '<svg viewBox="0 0 40 40"><path d="M20 6 34 32H6Z" fill="none" stroke="#173554" stroke-width="2.5"/><circle cx="20" cy="24" r="6" fill="none" stroke="#173554" stroke-width="2.5"/></svg>',
-    '<svg viewBox="0 0 40 40"><rect x="7" y="7" width="26" height="26" fill="none" stroke="#173554" stroke-width="2.5"/><circle cx="20" cy="20" r="9" fill="none" stroke="#173554" stroke-width="2.5"/><circle cx="20" cy="20" r="3.5" fill="none" stroke="#173554" stroke-width="2"/></svg>',
-    '<svg viewBox="0 0 40 40"><rect x="7" y="7" width="26" height="26" fill="none" stroke="#173554" stroke-width="2.5"/><path d="M20 12 29 31H11Z" fill="none" stroke="#173554" stroke-width="2"/></svg>',
-    '<svg viewBox="0 0 40 40"><rect x="7" y="7" width="26" height="26" fill="none" stroke="#173554" stroke-width="2.5"/><circle cx="20" cy="20" r="5" fill="none" stroke="#173554" stroke-width="2.5"/></svg>'
-  ][i];
-  const grid = 'gggggyb'.padEnd(24, '.').split('').map(c => `<i class="${c === '.' ? '' : c}"></i>`).join('');
-  return `
-    <div class="art-panel art-main">
-      <div style="display:flex;justify-content:space-between;font-weight:700"><span>Soal No. 7</span><span style="color:#0e8f7d">⏱ 27:14</span></div>
-      <div class="bar"><i></i></div>
-      <div class="art-q">${[0, 1, 2, 3, 4].map(i => `<span class="${i === 2 ? 'sel' : ''}">${shape(i)}</span>`).join('')}</div>
-      <div class="art-grid">${grid}</div>
-    </div>
-    <div class="art-panel art-vak"><b>Gaya Kerja VAK</b>
-      <div class="mini-bars"><i style="height:80%;background:#4aa3ff"></i><i style="height:45%;background:#25d3b5"></i><i style="height:62%;background:#a77cff"></i></div>
-      <div style="display:flex;justify-content:space-between;margin-top:4px;color:#9fb3c9"><span>Visual</span><span>Auditory</span><span>Kinest.</span></div></div>
-    <div class="art-panel art-iq"><b>Aptitude IQ</b><div style="height:7px;border-radius:9px;background:#ffffff1c;margin-top:10px"><div style="width:72%;height:100%;border-radius:9px;background:linear-gradient(90deg,#25d3b5,#4aa3ff)"></div></div></div>
-    <div class="art-panel art-disc"><b>Profil DISC</b>
-      <div class="mini-bars"><i style="height:70%;background:#ff7a7a"></i><i style="height:92%;background:#ffd166"></i><i style="height:48%;background:#25d3b5"></i><i style="height:60%;background:#4aa3ff"></i></div></div>`;
 }
 
 /* ---------------- Lobi pelamar ---------------- */
