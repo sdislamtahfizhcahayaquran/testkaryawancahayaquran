@@ -192,6 +192,8 @@ const main = document.querySelector('#main');
 const navigation = document.querySelector('#navigation');
 const project = 'https://paycxotvtkzvuglohurz.supabase.co';
 const publicKey = 'sb_publishable_mmssq0fXy2NpgjCpN6IwUQ_atxpR0Zo';
+const hrdId = 'hrdcq';
+const hrdAuthEmail = 'hrdcq@hrd.cahayaquran.example';
 const names = { aptitude: 'Aptitude', working_style: 'Working Style', disc: 'DISC' };
 const demoTests = {
   aptitude: { title: 'Aptitude Test [IQ]', question: 'Berapa hasil 12 + 8?', choices: ['18', '20', '22'] },
@@ -302,18 +304,23 @@ function finishDemo(expired) {
 }
 
 function signIn() {
-  main.innerHTML = '<section class="panel"><h1>Masuk HRD</h1><form><label>Email<input required type="email" name="email" autocomplete="username"></label><label>Kata sandi<input required type="password" name="password" autocomplete="current-password"></label><button>Masuk</button><p class="status" role="status"></p></form></section>';
+  main.innerHTML = '<section class="panel"><h1>Masuk HRD</h1><form><label>ID HRD<input required name="hrd_id" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>Kata sandi<input required type="password" name="password" autocomplete="current-password"></label><button>Masuk</button><p class="status" role="status"></p></form></section>';
   const form = main.querySelector('form');
   form.onsubmit = async event => {
     event.preventDefault();
     const status = form.querySelector('.status');
     const button = form.querySelector('button');
+    const credentials = new FormData(form);
+    if (credentials.get('hrd_id').trim().toLowerCase() !== hrdId) {
+      status.textContent = 'ID HRD atau kata sandi tidak sesuai.';
+      return;
+    }
     button.disabled = true;
     status.textContent = 'Memeriksa akun…';
     try {
       const account = await api('/auth/v1/token?grant_type=password', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+        body: JSON.stringify({ email: hrdAuthEmail, password: credentials.get('password') })
       });
       const userId = account.user?.id;
       if (!userId || !account.access_token) throw new Error('Identitas akun tidak tersedia.');
